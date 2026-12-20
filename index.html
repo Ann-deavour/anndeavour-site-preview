@@ -3,25 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Anndeavour Studio — Brands, websites, stores and apps</title>
-  <meta name="description" content="Anndeavour Studio designs brands, builds websites, online stores and custom software, and runs events and programmes. Based in India, working worldwide.">
+  <title>Anndeavour Studio — Relentless craft for brands, websites, stores and apps</title>
+  <meta name="description" content="Anndeavour Studio designs brands, builds websites, online stores and custom software, and runs events and programmes. Relentless in craft, creative to stand out. Based in India, working worldwide.">
   <meta name="theme-color" content="#0B0B0C">
   <meta property="og:title" content="Anndeavour Studio">
-  <meta property="og:description" content="One dot, one story. Brands, websites, stores and apps, made with care.">
+  <meta property="og:description" content="Every big thing starts as a dot. Brands, websites, stores, apps and events — relentless like en-deavour, creative to stand out.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0B0C'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23E8407F'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="media/blender/hero_sphere.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body>
   <a class="skip-link" href="#services">Skip to content</a>
@@ -39,8 +32,8 @@
     </symbol>
   </svg>
 
-  <!-- Sticky dark-glass navigation -->
-  <header class="site-nav" id="siteNav">
+  <!-- Sticky glass navigation -->
+  <header class="site-nav is-intro" id="siteNav">
     <nav class="nav-inner" aria-label="Primary">
       <a class="nav-logo" href="#story" aria-label="Anndeavour Studio home">
         <svg aria-hidden="true"><use href="#wm"/></svg>
@@ -48,6 +41,7 @@
       <ul class="nav-links">
         <li><a href="#services">Services</a></li>
         <li><a href="#web-design">Web design</a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="#process">Process</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
@@ -55,124 +49,351 @@
     </nav>
   </header>
 
+  <div class="top-progress" aria-hidden="true">
+    <div class="top-progress-fill" id="topProgressFill"></div>
+  </div>
+
   <main id="top">
-    <!-- SCROLL FILM: Logo -> Dot becomes glossy magenta sphere -> 8 story beats -> iris reveal -->
-    <section class="film-section" id="story" aria-label="Anndeavour Studio story">
-      <div class="film-stage" id="filmStage">
-        <canvas class="film-canvas" id="filmCanvas" aria-hidden="true"></canvas>
-        <div class="film-vignette" aria-hidden="true"></div>
+    <!-- ================================================================
+         HYBRID SCROLL STORY (Frames 1–8)
+         Blender 5.2 Cycles OptiX hero assets + razor-sharp kinetic HTML/SVG/CSS
+         ================================================================ -->
+    <section class="story-section" id="story" aria-label="Anndeavour Studio story">
+      <div class="story-stage" id="storyStage">
 
-        <!-- Dynamic progress bar along top edge of viewport -->
-        <div class="film-progress" aria-hidden="true">
-          <div class="film-progress-fill" id="filmProgressFill"></div>
-        </div>
+        <!-- Dynamic surface backdrops (Onyx <-> Mist contrast shifts) -->
+        <div class="stage-bg stage-bg-dark" aria-hidden="true"></div>
+        <div class="stage-bg stage-bg-mist" id="stageMistBg" aria-hidden="true"></div>
 
-        <!-- OPENING: Full logo stage whose round magenta dot detaches and becomes the sphere in k1 -->
-        <div class="logo-intro" id="logoIntro">
-          <div class="logo-intro-inner">
-            <h1 class="sr-only">Anndeavour Studio — Brands, websites, stores and apps, made with care.</h1>
-            <svg class="intro-wm" id="introWm" viewBox="0 0 1180 150" aria-hidden="true">
+        <!-- Ray-traced Blender 5.2 studio plates -->
+        <img class="stage-plate" id="heroSphereImg" src="media/blender/hero_sphere.webp" alt="" decoding="async" fetchpriority="high" aria-hidden="true">
+        <img class="stage-plate" id="tierSlabsImg" src="media/blender/tier_slabs.webp" alt="" loading="eager" decoding="async" aria-hidden="true">
+        <div class="stage-glow" id="stageGlow" aria-hidden="true"></div>
+
+        <!-- Travelling GPU-composited magenta orb bridging wordmark dot <-> 3D hero sphere -->
+        <div class="travel-orb" id="introOrb" aria-hidden="true"></div>
+
+        <!-- OPENING: Exact wordmark -> dot detaches -->
+        <div class="opening-layer" id="openingLayer">
+          <div class="opening-inner">
+            <h1 class="sr-only">Anndeavour Studio — Relentless like en-deavour, creative to stand out. Brands, websites, stores, apps and events.</h1>
+            <svg class="opening-wm" id="openingWm" viewBox="0 0 1180 150" aria-hidden="true">
               <g transform="translate(-7.20,146.00)">
-                <g class="intro-wm-letters" id="introLetters">
-                  <use href="#wm-letters"/>
-                </g>
-                <circle class="intro-wm-dot" id="introDot" cx="1172" cy="-15" r="15" fill="#E8407F"/>
+                <g id="openingLetters"><use href="#wm-letters"/></g>
+                <circle id="openingDot" cx="1172" cy="-15" r="15" fill="#E8407F"/>
               </g>
             </svg>
-            <div class="logo-intro-copy" id="introCopy">
-              <p class="intro-lede">Brands, websites, stores, apps and events — made with care.</p>
-              <div class="hero-actions">
+            <div class="opening-copy" id="openingCopy">
+              <p class="opening-lede">Relentless like <em>en-deavour</em>. Creative to stand out.</p>
+              <div class="opening-actions">
                 <a class="btn btn-light" href="#contact">Start a project</a>
                 <a class="btn btn-ghost" href="#web-design">See the three ways we work</a>
               </div>
-              <div class="hero-meta">
+              <div class="opening-meta">
                 <span>Design and code under one roof</span>
                 <span>Based in India, working worldwide</span>
                 <span>Fixed written quotes</span>
               </div>
             </div>
           </div>
-          <div class="scroll-cue intro-cue" id="introCue" aria-hidden="true">
+          <div class="scroll-cue" id="scrollCue" aria-hidden="true">
             <span>Scroll the story</span>
             <i class="scroll-cue-line"></i>
           </div>
         </div>
 
-        <!-- Travelling magenta orb: seamlessly bridges the logo dot <-> glossy 3D sphere in k1 -->
-        <div class="travel-orb" id="introOrb" aria-hidden="true"></div>
+        <!-- FRAME 1: The spark (0–8%) -->
+        <article class="scene" id="scene1" data-label="Spark" data-jump="0.095">
+          <div class="scene-copy scene-bottom-center">
+            <h2>Every big thing starts as a dot<span class="dot-round" aria-hidden="true"></span></h2>
+            <p class="scene-sub">Our mark, our method — one relentless spark carried from sketch to launch.</p>
+          </div>
+        </article>
 
-        <!-- Seamless continuous story beats ("The Thread") -->
-        <div class="film-overlays" id="filmOverlays">
-          <!-- Beat 0: Unspooling the first line -->
-          <article class="film-beat" data-step="0" data-src="media/frames/k1.webp" data-label="Thread">
-            <div class="beat-inner beat-left">
-              <h2>One dot becomes a single thread<span class="dot-round" aria-hidden="true"></span></h2>
-              <p class="beat-sub">Every project begins with a discovery call, a written brief and one unbroken line of intent.</p>
-              <p class="beat-sell">Discovery · Brief · Market trend review</p>
+        <!-- FRAME 2: The idea (8–16%) -->
+        <article class="scene" id="scene2" data-label="Idea" data-jump="0.215">
+          <div class="scene-split">
+            <div class="scene-copy">
+              <h2>You bring the idea<span class="dot-round" aria-hidden="true"></span></h2>
+              <p class="scene-sub">The dot draws out the first blueprint: pages, hierarchy and every conversion path before a single pixel is styled.</p>
+              <p class="scene-sell">Discovery · Brief · Market trend review</p>
             </div>
-          </article>
+            <div class="scene-visual">
+              <svg class="wire-svg" viewBox="0 0 560 360" fill="none" aria-hidden="true">
+                <!-- Travelling magenta path from left edge into top-left wireframe corner -->
+                <path id="wireLead" d="M 10 250 C 48 120, 74 52, 108 46" stroke="#E8407F" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+                <!-- Wireframe frame -->
+                <rect class="wire-draw" x="96" y="34" width="430" height="292" rx="14" stroke="#F5F5F7" stroke-width="1.5"/>
+                <line class="wire-draw" x1="96" y1="74" x2="526" y2="74" stroke="#636366" stroke-width="1.2"/>
+                <circle class="wire-pop" cx="122" cy="54" r="4.5" fill="#E8407F"/>
+                <circle class="wire-pop" cx="138" cy="54" r="4.5" fill="#636366"/>
+                <circle class="wire-pop" cx="154" cy="54" r="4.5" fill="#636366"/>
+                <!-- Hero wireframe blocks -->
+                <rect class="wire-draw" x="128" y="106" width="188" height="18" rx="4" stroke="#F5F5F7" stroke-width="1.4"/>
+                <rect class="wire-draw" x="128" y="136" width="144" height="14" rx="4" stroke="#A1A1A6" stroke-width="1.2"/>
+                <rect class="wire-draw" x="128" y="168" width="96" height="30" rx="15" stroke="#E8407F" stroke-width="1.8"/>
+                <rect class="wire-draw" x="342" y="102" width="152" height="114" rx="10" stroke="#636366" stroke-width="1.3" stroke-dasharray="5 5"/>
+                <line class="wire-draw" x1="342" y1="102" x2="494" y2="216" stroke="#636366" stroke-width="1" opacity="0.55"/>
+                <line class="wire-draw" x1="494" y1="102" x2="342" y2="216" stroke="#636366" stroke-width="1" opacity="0.55"/>
+                <!-- Three feature cards -->
+                <rect class="wire-draw" x="128" y="238" width="112" height="62" rx="8" stroke="#636366" stroke-width="1.2"/>
+                <rect class="wire-draw" x="255" y="238" width="112" height="62" rx="8" stroke="#636366" stroke-width="1.2"/>
+                <rect class="wire-draw" x="382" y="238" width="112" height="62" rx="8" stroke="#636366" stroke-width="1.2"/>
+                <circle id="wireDot" cx="10" cy="250" r="8" fill="#E8407F"/>
+              </svg>
+            </div>
+          </div>
+        </article>
 
-          <!-- Beat 1: Weaving the layered interface -->
-          <article class="film-beat" data-step="1" data-src="media/frames/k4.webp" data-label="Layers">
-            <div class="beat-inner beat-left">
-              <h2>Then we lay it, layer by layer.</h2>
-              <p class="beat-sub">Base structure, silver chassis, crisp editorial grids, mobile companion and a magenta seal stamped right into place.</p>
-              <div class="hud-chip hud-swatches" aria-hidden="true">
-                <div class="swatch-row">
-                  <i style="background:#0B0B0C"></i>
-                  <i style="background:#F5F5F7"></i>
-                  <i style="background:#636366"></i>
-                  <i style="background:#E8407F"></i>
+        <!-- FRAME 3: The look (16–26%, shifts seamlessly to Mist #F5F5F7) -->
+        <article class="scene scene-light" id="scene3" data-label="Look" data-jump="0.335">
+          <div class="scene-split">
+            <div class="scene-copy">
+              <h2>We give it a look people remember<span class="dot-round" aria-hidden="true"></span></h2>
+              <p class="scene-sub">Deliberate type, disciplined colour and a clear voice — moodboard swatches snap straight into the wireframe.</p>
+              <p class="scene-sell">Brand and graphic design · Websites</p>
+            </div>
+            <div class="scene-visual">
+              <div class="mood-stage">
+                <!-- Clean non-overlapping moodboard header row -->
+                <div class="mood-top-row" aria-hidden="true">
+                  <div class="mood-swatches" id="moodSwatches">
+                    <span class="swatch-pill"><i style="background:#0B0B0C"></i><b>#0B0B0C</b></span>
+                    <span class="swatch-pill"><i style="background:#FFFFFF;box-shadow:inset 0 0 0 1px #E5E5EA"></i><b>#FFFFFF</b></span>
+                    <span class="swatch-pill"><i style="background:#636366"></i><b>#636366</b></span>
+                    <span class="swatch-pill"><i style="background:#D6246E"></i><b>#D6246E</b></span>
+                  </div>
+                  <div class="mood-type" id="moodType">
+                    <span class="specimen-aa">Aa</span>
+                    <div>
+                      <strong>Sora 600</strong>
+                      <small>Inter 400</small>
+                    </div>
+                  </div>
                 </div>
-                <div class="swatch-meta">
-                  <span>Sora 600</span>
-                  <span>Inter 400</span>
+                <!-- Styled browser mockup replacing the wireframe -->
+                <div class="mood-browser" id="moodBrowser" aria-hidden="true">
+                  <div class="mb-bar">
+                    <i></i><i></i><i></i>
+                    <span>yourbrand.com</span>
+                  </div>
+                  <div class="mb-body">
+                    <div class="mb-left">
+                      <div class="mb-h1">Designed to<br>stand out.</div>
+                      <div class="mb-p">Clear hierarchy, fast pages and unmistakable character.</div>
+                      <span class="mb-cta" id="moodCta">Shop collection</span>
+                    </div>
+                    <div class="mb-right">
+                      <div class="mb-photo">
+                        <div class="mb-ring"></div>
+                        <span class="mb-dot"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-row">
+                    <span>Identity</span>
+                    <span>Typography</span>
+                    <span>Layout</span>
+                  </div>
                 </div>
               </div>
-              <p class="beat-sell">Brand design · Websites · Online stores</p>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <!-- Beat 2: Threading the 5 machined eyelets -->
-          <article class="film-beat beat-split-tb" data-step="2" data-src="media/frames/k6.webp" data-label="Stitch">
-            <div class="beat-top-center">
-              <h2>And stitch it straight into your business.</h2>
-              <p class="beat-sub">The exact same thread runs cleanly through WhatsApp, payments, courier APIs, email and sheets — lighting each one as it connects.</p>
+        <!-- FRAME 4: The build (26–38%, crisp 3D card flip code -> laptop + phone) -->
+        <article class="scene" id="scene4" data-label="Build" data-jump="0.46">
+          <div class="scene-split">
+            <div class="scene-copy">
+              <h2>Then we make it work<span class="dot-round" aria-hidden="true"></span></h2>
+              <p class="scene-sub">Clean semantic code flips into fast storefronts, portals, online exams and apps — tested on real phones.</p>
+              <p class="scene-sell">Websites · Online stores · Apps · Quizzes and exams</p>
             </div>
-            <div class="beat-bottom-center">
-              <div class="hud-pills hud-nodes" aria-hidden="true">
-                <span>WhatsApp</span>
-                <span>Payments</span>
-                <span>Courier APIs</span>
-                <span>Email</span>
-                <span>Sheets</span>
+            <div class="scene-visual">
+              <div class="flip-perspective">
+                <div class="flip-card" id="buildFlipCard">
+                  <!-- Front face: crisp code -->
+                  <div class="flip-face flip-front" aria-hidden="true">
+                    <div class="code-chrome"><i></i><i></i><i></i><span>storefront.js</span></div>
+                    <pre class="code-body"><code><span class="c-mut">&lt;section class="hero"&gt;</span>
+  <span class="c-key">const</span> store = createStore({
+    currency: <span class="c-str">'INR'</span>,
+    mobile:   <span class="c-str">'priority'</span>,
+    speed:    <span class="c-num">99</span>
+  });
+
+  store.<span class="c-mag">renderProducts</span>();
+  checkout.<span class="c-mag">pay</span>({ verified: <span class="c-key">true</span> });
+<span class="c-mut">&lt;/section&gt;</span></code></pre>
+                  </div>
+                  <!-- Back face: sleek laptop + phone + cart badge -->
+                  <div class="flip-face flip-back" aria-hidden="true">
+                    <div class="device-laptop">
+                      <div class="dl-bar"><i></i><i></i><i></i><span>live store</span></div>
+                      <div class="dl-grid">
+                        <div class="dl-card">
+                          <div class="dl-img"></div>
+                          <b>Signature Edition</b>
+                          <small>₹3,499</small>
+                        </div>
+                        <div class="dl-card dl-card-side">
+                          <span class="dl-badge">Bag (1)</span>
+                          <div class="dl-line"></div>
+                          <div class="dl-line short"></div>
+                          <span class="dl-pay">Pay now</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="device-phone" id="buildPhone">
+                      <div class="dp-notch"></div>
+                      <div class="dp-thumb"></div>
+                      <div class="dp-row"><b>Order ready</b><span>₹3,499</span></div>
+                      <div class="dp-btn">Add to bag</div>
+                    </div>
+                    <div class="device-chips">
+                      <span>Storefront</span>
+                      <span>Member portal</span>
+                      <span>Timed exam</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <!-- Beat 3: The pull-back reveal ("Knitwear" payoff) -->
-          <article class="film-beat beat-split-tb" data-step="3" data-src="media/frames/k8.webp" data-label="Reveal">
-            <div class="beat-top-center">
-              <h2>Everything we make lives inside the dot<span class="dot-round" aria-hidden="true"></span></h2>
-              <p class="beat-sub">One studio. Websites, stores, apps, events and care — built under one roof.</p>
+        <!-- FRAME 5: The wiring (38–46%, taut SVG connectors to 5 business tools) -->
+        <article class="scene" id="scene5" data-label="Wiring" data-jump="0.585">
+          <div class="scene-split">
+            <div class="scene-copy">
+              <h2>And wire it into your business<span class="dot-round" aria-hidden="true"></span></h2>
+              <p class="scene-sub">One flow connects orders, enquiries and sheets automatically — so your team never types the same detail twice.</p>
+              <p class="scene-sell">Automation and integrations</p>
             </div>
-            <div class="beat-bottom-center">
-              <div class="hero-actions">
-                <a class="btn btn-light" href="#web-design">See the three tiers</a>
+            <div class="scene-visual">
+              <div class="wiring-stage" id="wiringStage">
+                <svg class="wiring-svg" viewBox="0 0 560 360" fill="none" aria-hidden="true">
+                  <path class="wire-spoke" data-node="0" d="M280 180 L108 82" stroke="#E8407F" stroke-width="2" stroke-linecap="round"/>
+                  <path class="wire-spoke" data-node="1" d="M280 180 L452 82" stroke="#E8407F" stroke-width="2" stroke-linecap="round"/>
+                  <path class="wire-spoke" data-node="2" d="M280 180 L108 278" stroke="#E8407F" stroke-width="2" stroke-linecap="round"/>
+                  <path class="wire-spoke" data-node="3" d="M280 180 L452 278" stroke="#E8407F" stroke-width="2" stroke-linecap="round"/>
+                  <path class="wire-spoke" data-node="4" d="M280 180 L280 54" stroke="#E8407F" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="280" cy="180" r="30" fill="#121215" stroke="#26262A" stroke-width="1.5"/>
+                  <circle cx="280" cy="180" r="10" fill="#E8407F"/>
+                </svg>
+                <div class="wire-hub-label" aria-hidden="true">Your site</div>
+                <div class="wire-node wn-wa" data-node="0">WhatsApp</div>
+                <div class="wire-node wn-pay" data-node="1">Payments</div>
+                <div class="wire-node wn-cur" data-node="2">Courier</div>
+                <div class="wire-node wn-mail" data-node="3">Email</div>
+                <div class="wire-node wn-sht" data-node="4">Sheets</div>
               </div>
             </div>
-          </article>
-        </div>
+          </div>
+        </article>
+
+        <!-- FRAME 6: Launch day (46–56%, glow lift + stacked notifications) -->
+        <article class="scene" id="scene6" data-label="Launch" data-jump="0.71">
+          <div class="scene-split">
+            <div class="scene-copy">
+              <h2>Live. And it shows<span class="dot-round" aria-hidden="true"></span></h2>
+              <p class="scene-sub">Domain switched over, search indexed and analytics active. Orders, enquiries and bookings start arriving cleanly.</p>
+              <p class="scene-sell">Launch · Growth and SEO · Content</p>
+            </div>
+            <div class="scene-visual">
+              <div class="launch-stage" aria-hidden="true">
+                <div class="launch-floor-glow"></div>
+                <div class="launch-card">
+                  <div class="lc-top">
+                    <span class="lc-live"><i></i> Live on your domain</span>
+                    <span class="lc-score">99 / 100</span>
+                  </div>
+                  <div class="lc-bars">
+                    <div><span>Speed</span><div class="lc-track"><b style="width:98%"></b></div></div>
+                    <div><span>Mobile</span><div class="lc-track"><b style="width:96%"></b></div></div>
+                    <div><span>Search ready</span><div class="lc-track"><b style="width:94%"></b></div></div>
+                  </div>
+                </div>
+                <div class="launch-toasts">
+                  <div class="toast-card" data-toast="0">
+                    <span class="toast-dot"></span>
+                    <div><b>New order</b><small>₹3,499 · Payment verified</small></div>
+                    <time>now</time>
+                  </div>
+                  <div class="toast-card" data-toast="1">
+                    <span class="toast-dot"></span>
+                    <div><b>New enquiry</b><small>Signature scroll site</small></div>
+                    <time>2m</time>
+                  </div>
+                  <div class="toast-card" data-toast="2">
+                    <span class="toast-dot"></span>
+                    <div><b>Booking confirmed</b><small>Discovery call scheduled</small></div>
+                    <time>5m</time>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- FRAME 7: Off the screen (56–64%, overhead spotlight + event poster) -->
+        <article class="scene" id="scene7" data-label="Events" data-jump="0.835">
+          <div class="scene-split">
+            <div class="scene-copy">
+              <h2>And off the screen too<span class="dot-round" aria-hidden="true"></span></h2>
+              <p class="scene-sub">From online VBS and tournaments to summer classes — we design the posters, build registration and run the room.</p>
+              <p class="scene-sell">Events and programmes · Posters</p>
+            </div>
+            <div class="scene-visual">
+              <div class="stage-spotlight-wrap" aria-hidden="true">
+                <div class="spotlight-lamp"></div>
+                <div class="spotlight-beam"></div>
+                <div class="event-poster">
+                  <div class="ep-visual">
+                    <span class="ep-orb"></span>
+                    <span class="ep-ring"></span>
+                  </div>
+                  <div class="ep-meta">
+                    <b>Live Programmes</b>
+                    <small>VBS · Tournaments · Classes</small>
+                    <span class="ep-pill">Registration open</span>
+                  </div>
+                </div>
+                <div class="crowd-row">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- FRAME 8: Three ways to work with us (64–76%, Blender tier_slabs.webp!) -->
+        <article class="scene" id="scene8" data-label="Tiers" data-jump="0.96">
+          <div class="scene-tiers-hud">
+            <div class="scene-copy tiers-top-copy">
+              <h2>Pick how deep we go<span class="dot-round" aria-hidden="true"></span></h2>
+              <p class="scene-sub">Three clear tiers for one to three pages — built in days, not months, with fixed written quotes.</p>
+            </div>
+            <div class="slabs-labels" aria-hidden="true">
+              <a class="slab-tag" href="#web-design"><span>Essential</span><b>₹6,499</b><small>1 working day</small></a>
+              <a class="slab-tag" href="#web-design"><span>Premium</span><b>₹14,999</b><small>3 working days</small></a>
+              <a class="slab-tag is-sig" href="#web-design"><span>Signature</span><b>₹59,999</b><small>7 working days</small></a>
+            </div>
+            <div class="tiers-bottom-cta">
+              <a class="btn btn-light" href="#web-design">Compare all three tiers</a>
+            </div>
+          </div>
+        </article>
 
         <!-- Chapter navigation rail -->
-        <nav class="film-rail" aria-label="Story chapters" id="filmRail"></nav>
+        <nav class="story-rail" id="storyRail" aria-label="Story chapters"></nav>
 
-        <!-- Soft circle iris reveal into light band -->
-        <div class="iris-curtain" id="irisCurtain" aria-hidden="true"></div>
+        <!-- Smooth bottom reveal into editorial sections -->
+        <div class="story-exit-fade" id="storyExitFade" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- SERVICES (10 cards in hairline-separated architectural grid) -->
+    <!-- SERVICES (10 cards) -->
     <section class="band band-light" id="services">
       <div class="wrap">
         <div class="section-head" data-reveal>
@@ -183,7 +404,7 @@
       </div>
     </section>
 
-    <!-- WEB DESIGN: THREE WAYS + FULL COMPARISON + ADD-ONS -->
+    <!-- WEB DESIGN: THREE TIERS + FULL COMPARISON + ADD-ON MENU -->
     <section class="band band-mist" id="web-design">
       <div class="wrap">
         <div class="section-head" data-reveal>
@@ -229,33 +450,35 @@
       </div>
     </section>
 
-    <!-- PROCESS: DISCOVER -> DESIGN -> BUILD -> LAUNCH -> CARE -->
-    <section class="band band-light" id="process">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <h2>How a project runs.</h2>
-          <p class="lede">Five stages, each ending with something you can see and sign off.</p>
-        </div>
-        <div class="process-track" id="processTrack">
-          <div class="process-line" aria-hidden="true">
-            <div class="process-line-fill" id="processLineFill"></div>
-          </div>
-          <div class="steps-grid" id="stepsGrid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SELECTED CAPABILITIES (no client names without permission) -->
-    <section class="band band-mist" id="work">
+    <!-- FRAME 9: Things we have made. (Un-named capability reel) -->
+    <section class="band band-light" id="work">
       <div class="wrap">
         <div class="section-head split-head" data-reveal>
           <div>
-            <h2>What we build.</h2>
-            <p class="lede">Recent categories across storefronts, studios, events and custom software. Full client walkthroughs are shared privately on request.</p>
+            <h2>Things we have made.</h2>
+            <p class="lede">Stores, studios, community programmes and custom software. Full client walkthroughs are shared privately on request.</p>
           </div>
           <a class="link-arrow" href="#contact">Ask for a private walkthrough <span aria-hidden="true">→</span></a>
         </div>
-        <div class="work-grid" id="workGrid"></div>
+        <div class="work-reel" id="workGrid"></div>
+      </div>
+    </section>
+
+    <!-- FRAME 10: Five steps. No surprises. -->
+    <section class="band band-mist" id="process">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <h2>Five steps. No surprises.</h2>
+          <p class="lede">Each stop ends with something real you can see and sign off before we move forward.</p>
+        </div>
+        <div class="process-track" id="processTrack">
+          <svg class="process-svg" viewBox="0 0 1120 84" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 56 44 C 220 12, 340 72, 560 40 C 760 12, 920 68, 1064 42" stroke="#D1D1D6" stroke-width="2" fill="none"/>
+            <path id="processCurveFill" d="M 56 44 C 220 12, 340 72, 560 40 C 760 12, 920 68, 1064 42" stroke="#D6246E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle id="processRunner" cx="56" cy="44" r="7" fill="#D6246E"/>
+          </svg>
+          <div class="steps-grid" id="stepsGrid"></div>
+        </div>
       </div>
     </section>
 
@@ -281,74 +504,94 @@
       </div>
     </section>
 
-    <!-- ACT 5 BOOKEND: Magenta sphere returns to become the dot of our logo! -->
+    <!-- ================================================================
+         CLOSING BOOKEND: Frame 11 (Ann + endeavour.) & Frame 12 (Let's start yours.)
+         ================================================================ -->
     <section class="close-bookend" id="contact">
       <div class="close-stage" id="closeStage">
-        <div class="close-media" aria-hidden="true">
-          <img id="closeImg" src="media/frames/k9.webp" alt="" loading="lazy" decoding="async">
-          <div class="close-scrim" id="closeScrim"></div>
-        </div>
-
-        <!-- Travelling orb returning from the k9 sphere straight into the logo dot -->
+        <img class="close-plate" id="closeSphereImg" src="media/blender/close_sphere.webp" alt="" loading="eager" decoding="async" aria-hidden="true">
+        <div class="close-scrim" id="closeScrim" aria-hidden="true"></div>
         <div class="travel-orb" id="closeOrb" aria-hidden="true"></div>
 
         <div class="wrap close-inner">
-          <div class="close-logo-lockup" id="closeLockup" aria-label="Anndeavour Studio">
-            <svg class="close-wm" id="closeWm" viewBox="0 0 1180 150" aria-hidden="true">
-              <g transform="translate(-7.20,146.00)">
-                <g class="close-wm-letters" id="closeLetters">
-                  <use href="#wm-letters"/>
-                </g>
-                <circle class="close-wm-dot" id="closeDot" cx="1172" cy="-15" r="15" fill="#E8407F"/>
-              </g>
-            </svg>
-            <p class="close-meaning" id="closeMeaning"><strong>Ann + endeavour</strong> — care for the people it's built for, paired with relentless effort in the craft.</p>
+          <!-- FRAME 11: Name split -> snap back together -->
+          <div class="name-story" id="nameStory">
+            <h2 class="sr-only">Ann + endeavour.</h2>
+            <div class="name-split-line" aria-hidden="true">
+              <span class="ns-part ns-ann" id="nsAnn">ann</span>
+              <span class="ns-plus" id="nsPlus">+</span>
+              <span class="ns-part ns-end" id="nsEnd">endeavour</span>
+              <span class="dot-round ns-dot" id="nsDot"></span>
+            </div>
+            <div class="name-meanings" id="nameMeanings">
+              <div>
+                <strong>Ann</strong>
+                <p>For Annie and stephANIE — two people who matter.</p>
+              </div>
+              <span class="meaning-sep" aria-hidden="true"></span>
+              <div>
+                <strong>Endeavour</strong>
+                <p>Relentless effort in the craft, creative enough to stand out.</p>
+              </div>
+            </div>
           </div>
 
-          <div class="contact-layout" id="contactLayout">
-            <div class="contact-copy">
-              <h2>Tell us what you are building.</h2>
-              <p class="lede">A few lines about your brand and what you need is enough. We reply within one working day with next steps and a time to talk.</p>
-              <div class="mail-row">
-                <a class="mail-link" href="mailto:hello@anndeavour.com">hello@anndeavour.com</a>
-                <button class="btn-copy" type="button" id="copyEmail">Copy address</button>
-              </div>
-              <!-- Optional WhatsApp click-to-chat slot: add number once confirmed -->
+          <!-- FRAME 12: Final wordmark lockup + Let's start yours. -->
+          <div class="close-final" id="closeFinal">
+            <div class="close-logo-wrap">
+              <svg class="close-wm" id="closeWm" viewBox="0 0 1180 150" aria-label="Anndeavour Studio">
+                <g transform="translate(-7.20,146.00)">
+                  <g id="closeLetters"><use href="#wm-letters"/></g>
+                  <circle id="closeDot" cx="1172" cy="-15" r="15" fill="#E8407F"/>
+                </g>
+              </svg>
             </div>
 
-            <form class="enquiry-form" id="enquiryForm" novalidate>
-              <div class="field">
-                <label for="fName">Name</label>
-                <input id="fName" name="name" type="text" autocomplete="name" required placeholder="Your name">
+            <div class="contact-layout" id="contactLayout">
+              <div class="contact-copy">
+                <h2>Let’s start yours<span class="dot-round" aria-hidden="true"></span></h2>
+                <p class="lede">A few lines about your brand and what you need is enough. We reply within one working day with next steps and a time to talk.</p>
+                <div class="mail-row">
+                  <a class="mail-link" href="mailto:hello@anndeavour.com">hello@anndeavour.com</a>
+                  <button class="btn-copy" type="button" id="copyEmail">Copy address</button>
+                </div>
+                <!-- Optional WhatsApp click-to-chat slot: add number once confirmed -->
               </div>
-              <div class="field-row">
+
+              <form class="enquiry-form" id="enquiryForm" novalidate>
                 <div class="field">
-                  <label for="fEmail">Email</label>
-                  <input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+                  <label for="fName">Name</label>
+                  <input id="fName" name="name" type="text" autocomplete="name" required placeholder="Your name">
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="fEmail">Email</label>
+                    <input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+                  </div>
+                  <div class="field">
+                    <label for="fPhone">Phone</label>
+                    <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+91">
+                  </div>
                 </div>
                 <div class="field">
-                  <label for="fPhone">Phone</label>
-                  <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+91">
+                  <label for="fTier">What are you looking at?</label>
+                  <select id="fTier" name="tier">
+                    <option value="Not sure yet">Not sure yet — let's talk</option>
+                    <option value="Essential (from ₹6,499)">Essential — tidy current site</option>
+                    <option value="Premium (from ₹14,999)">Premium — full redesign</option>
+                    <option value="Signature (from ₹59,999)">Signature — original scroll story</option>
+                    <option value="Online store / custom software">Online store or custom software</option>
+                    <option value="Events / brand / care plan">Events, brand design or care plan</option>
+                  </select>
                 </div>
-              </div>
-              <div class="field">
-                <label for="fTier">What are you looking at?</label>
-                <select id="fTier" name="tier">
-                  <option value="Not sure yet">Not sure yet — let's talk</option>
-                  <option value="Essential (from ₹6,499)">Essential — tidy current site</option>
-                  <option value="Premium (from ₹14,999)">Premium — full redesign</option>
-                  <option value="Signature (from ₹59,999)">Signature — original scroll story</option>
-                  <option value="Online store / custom software">Online store or custom software</option>
-                  <option value="Events / brand / care plan">Events, brand design or care plan</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="fMsg">Project note</label>
-                <textarea id="fMsg" name="message" rows="3" required placeholder="A few lines on your site, store, app or event."></textarea>
-              </div>
-              <button class="btn btn-light form-submit" type="submit">Compose enquiry email</button>
-              <p class="form-note" id="formNote">Opens your email app addressed to hello@anndeavour.com with these details filled in.</p>
-            </form>
+                <div class="field">
+                  <label for="fMsg">Project note</label>
+                  <textarea id="fMsg" name="message" rows="3" required placeholder="A few lines on your site, store, app or event."></textarea>
+                </div>
+                <button class="btn btn-light form-submit" type="submit">Compose enquiry email</button>
+                <p class="form-note" id="formNote">Opens your email app addressed to hello@anndeavour.com with these details filled in.</p>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -366,6 +609,7 @@
         <ul aria-label="Site sections">
           <li><a href="#services">Services</a></li>
           <li><a href="#web-design">Web design</a></li>
+          <li><a href="#work">Work</a></li>
           <li><a href="#process">Process</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
@@ -378,6 +622,6 @@
     </div>
   </footer>
 
-  <script type="module" src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

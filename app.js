@@ -1,9 +1,7 @@
-/* Anndeavour Studio — "Precision in Motion"
-   Drives the real-time Three.js WebGL sculptural film (scene3d.js) with graceful
-   2D keyframe fallback if WebGL is unavailable, plus all interactive site sections.
+/* Anndeavour Studio — Hybrid 12-Frame Scroll Story
+   Pairs ray-traced Blender 5.2 hero plates with GPU-composited HTML/SVG/CSS choreography.
+   Zero external dependencies. Supports prefers-reduced-motion.
 */
-import { initAnndeavour3D } from './scene3d.js';
-
 (function () {
   'use strict';
 
@@ -11,13 +9,15 @@ import { initAnndeavour3D } from './scene3d.js';
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var lerp = function (a, b, t) { return a + (b - a) * t; };
   var smooth = function (t) { var x = clamp(t, 0, 1); return x * x * (3 - 2 * x); };
+  var easeOutCubic = function (t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); };
   var easeInOutCubic = function (t) {
     var x = clamp(t, 0, 1);
     return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   };
 
-  /* Measured normalized coordinates of sphere in closing k9.webp (1920x1072) */
-  var K9_SPHERE = { cx: 0.656, cy: 0.698, diamW: 0.0661, imgW: 1920, imgH: 1072 };
+  /* Measured normalized sphere centers on Blender 5.2 renders (1920x1080) */
+  var HERO_SPHERE = { cx: 0.4995, cy: 0.4991, diamW: 0.1990, imgW: 1920, imgH: 1080 };
+  var CLOSE_SPHERE = { cx: 0.7299, cy: 0.5199, diamW: 0.1411, imgW: 1920, imgH: 1080 };
 
   function mapCoverPoint(stageW, stageH, spec) {
     var ratio = Math.max(stageW / spec.imgW, stageH / spec.imgH);
@@ -32,15 +32,20 @@ import { initAnndeavour3D } from './scene3d.js';
 
   function placeOrb(el, cx, cy, diam, opacity, gloss) {
     if (!el) return;
-    if (opacity <= 0.002) { el.style.opacity = '0'; return; }
+    if (opacity <= 0.004) { el.style.opacity = '0'; return; }
     var scale = Math.max(0.06, diam / 120);
     el.style.opacity = opacity.toFixed(3);
     el.style.setProperty('--gloss', clamp(gloss, 0, 1).toFixed(3));
     el.style.transform = 'translate3d(' + (cx - 60).toFixed(2) + 'px,' + (cy - 60).toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')';
   }
 
+  /* Helper to compute bell envelope for a scroll window [a..b] with soft edges */
+  function bandOpacity(p, start, fadeIn, fadeOut, end) {
+    return smooth((p - start) / fadeIn) * (1 - smooth((p - fadeOut) / (end - fadeOut)));
+  }
+
   /* ------------------------------------------------------------------
-     1. Populate Services, Tiers, Comparison, Add-ons, Process, Work, Principles, FAQ
+     1. Populate Services, Tiers, Comparison, Add-ons, Work, Process, Principles, FAQ
      ------------------------------------------------------------------ */
   var ICONS = {
     web: '<path d="M3 5h18v14H3z"/><path d="M3 9h18"/><path d="M7 13h6M7 16h4"/>',
@@ -176,6 +181,17 @@ import { initAnndeavour3D } from './scene3d.js';
     return '<div class="addon-row"><span>' + a[0] + '</span><b>' + a[1] + '</b></div>';
   }).join('');
 
+  var WORK = [
+    ['Online stores', 'Commerce and WhatsApp flows', 'Shopify storefronts designed for mobile buyers, with payments, courier tracking and direct ordering.', false],
+    ['Brand and studios', 'Recording, interiors and exhibitions', 'Fast editorial sites that give visual businesses clarity, enquiry forms and clean Google presence.', true],
+    ['Community and faith', 'Events, VBS and registrations', 'End-to-end event websites, posters, participant sign-ups, class schedules and live programme coordination.', false],
+    ['Custom web apps', 'Portals, exams and memberships', 'Browser-based portals with user accounts, timed assessments, scoring and simple admin views.', false]
+  ];
+
+  document.getElementById('workGrid').innerHTML = WORK.map(function (w) {
+    return '<article class="work-card' + (w[3] ? ' work-card-dark' : '') + '"><span class="work-tag">' + w[0] + '</span><h3>' + w[1] + '</h3><p>' + w[2] + '</p></article>';
+  }).join('');
+
   var STEPS = [
     ['Discover', 'A call, your goals, your customers and a look at what exists today.', 'You get a written scope and fixed quote'],
     ['Design', 'Direction, layouts and copy, reviewed with you in rounds.', 'You approve the design'],
@@ -186,17 +202,6 @@ import { initAnndeavour3D } from './scene3d.js';
 
   document.getElementById('stepsGrid').innerHTML = STEPS.map(function (s, i) {
     return '<div class="step-item' + (i === 0 ? ' is-reached' : '') + '"><h3>' + s[0] + '</h3><p>' + s[1] + '</p><small>' + s[2] + '</small></div>';
-  }).join('');
-
-  var WORK = [
-    ['Online stores', 'Commerce & WhatsApp flows', 'Shopify storefronts designed for mobile buyers, with payments, courier tracking and direct ordering.'],
-    ['Brand & studios', 'Recording, interiors & exhibitions', 'Fast editorial sites that give visual businesses clarity, enquiry forms and clean Google presence.'],
-    ['Community & faith', 'Events, VBS & registrations', 'End-to-end event websites, posters, participant sign-ups, class schedules and live programme coordination.'],
-    ['Custom web apps', 'Portals, exams & memberships', 'Browser-based portals with user accounts, timed assessments, scoring and simple admin views.']
-  ];
-
-  document.getElementById('workGrid').innerHTML = WORK.map(function (w) {
-    return '<article class="work-card"><span class="work-tag">' + w[0] + '</span><h3>' + w[1] + '</h3><p>' + w[2] + '</p></article>';
   }).join('');
 
   var PRINCIPLES = [
@@ -236,161 +241,308 @@ import { initAnndeavour3D } from './scene3d.js';
   });
 
   /* ------------------------------------------------------------------
-     2. Real-time Three.js 3D Story + Bookend Close
+     2. Hybrid 12-Frame Scroll Choreography
      ------------------------------------------------------------------ */
-  var filmSection = document.getElementById('story');
-  var filmStage = document.getElementById('filmStage');
-  var canvas = document.getElementById('filmCanvas');
-  var beats = Array.prototype.slice.call(document.querySelectorAll('.film-beat'));
-  var rail = document.getElementById('filmRail');
-  var progressFill = document.getElementById('filmProgressFill');
-  var iris = document.getElementById('irisCurtain');
   var siteNav = document.getElementById('siteNav');
+  var progressFill = document.getElementById('topProgressFill');
 
-  var logoIntro = document.getElementById('logoIntro');
-  var introLetters = document.getElementById('introLetters');
-  var introDot = document.getElementById('introDot');
-  var introCopy = document.getElementById('introCopy');
-  var introCue = document.getElementById('introCue');
+  var storySection = document.getElementById('story');
+  var storyStage = document.getElementById('storyStage');
+  var stageMistBg = document.getElementById('stageMistBg');
+  var heroSphereImg = document.getElementById('heroSphereImg');
+  var tierSlabsImg = document.getElementById('tierSlabsImg');
+  var stageGlow = document.getElementById('stageGlow');
   var introOrb = document.getElementById('introOrb');
+  var storyExitFade = document.getElementById('storyExitFade');
+  var storyRail = document.getElementById('storyRail');
 
+  var openingLayer = document.getElementById('openingLayer');
+  var openingLetters = document.getElementById('openingLetters');
+  var openingDot = document.getElementById('openingDot');
+  var openingCopy = document.getElementById('openingCopy');
+  var scrollCue = document.getElementById('scrollCue');
+
+  var scenes = [
+    document.getElementById('scene1'),
+    document.getElementById('scene2'),
+    document.getElementById('scene3'),
+    document.getElementById('scene4'),
+    document.getElementById('scene5'),
+    document.getElementById('scene6'),
+    document.getElementById('scene7'),
+    document.getElementById('scene8')
+  ];
+
+  // Frame 2 wireframe draw elements
+  var wireLead = document.getElementById('wireLead');
+  var wireDot = document.getElementById('wireDot');
+  var wireDraws = Array.prototype.slice.call(document.querySelectorAll('.wire-draw')).map(function (el) {
+    var len = 600;
+    try { len = Math.ceil(el.getTotalLength()); } catch (e) {}
+    el.style.strokeDasharray = String(len);
+    el.style.strokeDashoffset = String(len);
+    return { el: el, len: len };
+  });
+  var wireLeadLen = 300;
+  try { wireLeadLen = Math.ceil(wireLead.getTotalLength()); } catch (e) {}
+  wireLead.style.strokeDasharray = String(wireLeadLen);
+  wireLead.style.strokeDashoffset = String(wireLeadLen);
+
+  // Frame 3 moodboard parts
+  var moodSwatches = document.getElementById('moodSwatches');
+  var moodType = document.getElementById('moodType');
+  var moodBrowser = document.getElementById('moodBrowser');
+
+  // Frame 4 3D flip card
+  var buildFlipCard = document.getElementById('buildFlipCard');
+
+  // Frame 5 wiring spokes + nodes
+  var wireSpokes = Array.prototype.slice.call(document.querySelectorAll('.wire-spoke')).map(function (el) {
+    var len = 240;
+    try { len = Math.ceil(el.getTotalLength()); } catch (e) {}
+    el.style.strokeDasharray = String(len);
+    el.style.strokeDashoffset = String(len);
+    return { el: el, len: len, idx: Number(el.getAttribute('data-node') || 0) };
+  });
+  var wireNodes = Array.prototype.slice.call(document.querySelectorAll('.wire-node'));
+
+  // Frame 6 toast cards
+  var toastCards = Array.prototype.slice.call(document.querySelectorAll('.toast-card'));
+
+  // Frame 10 process SVG curve + runner dot
+  var processSection = document.getElementById('process');
+  var processCurve = document.getElementById('processCurveFill');
+  var processRunner = document.getElementById('processRunner');
+  var stepItems = Array.prototype.slice.call(document.querySelectorAll('.step-item'));
+  var processLen = 1100;
+  if (processCurve) {
+    try { processLen = Math.ceil(processCurve.getTotalLength()); } catch (e) {}
+    processCurve.style.strokeDasharray = String(processLen);
+    processCurve.style.strokeDashoffset = String(processLen);
+  }
+
+  // Closing bookend (Frames 11 & 12)
   var closeSection = document.getElementById('contact');
   var closeStage = document.getElementById('closeStage');
-  var closeImg = document.getElementById('closeImg');
+  var closeSphereImg = document.getElementById('closeSphereImg');
   var closeScrim = document.getElementById('closeScrim');
+  var closeOrb = document.getElementById('closeOrb');
+  var nameStory = document.getElementById('nameStory');
+  var nsAnn = document.getElementById('nsAnn');
+  var nsPlus = document.getElementById('nsPlus');
+  var nsEnd = document.getElementById('nsEnd');
+  var nsDot = document.getElementById('nsDot');
+  var nameMeanings = document.getElementById('nameMeanings');
+  var closeFinal = document.getElementById('closeFinal');
   var closeLetters = document.getElementById('closeLetters');
   var closeDot = document.getElementById('closeDot');
-  var closeMeaning = document.getElementById('closeMeaning');
   var contactLayout = document.getElementById('contactLayout');
-  var closeOrb = document.getElementById('closeOrb');
 
-  var processSection = document.getElementById('process');
-  var processLineFill = document.getElementById('processLineFill');
-  var stepItems = Array.prototype.slice.call(document.querySelectorAll('.step-item'));
-
-  var n = beats.length;
-  var smoothFilmP = 0;
-  var targetFilmP = 0;
-  var smoothCloseP = 0;
-  var targetCloseP = 0;
-
-  if (prefersReduced) {
-    beats.forEach(function (b) {
-      var src = b.getAttribute('data-src');
-      if (src) {
-        b.style.backgroundImage = 'linear-gradient(90deg, rgba(11,11,12,0.88) 0%, rgba(11,11,12,0.52) 60%, rgba(11,11,12,0.28) 100%), url("' + src + '")';
-      }
+  // Build chapter rail buttons
+  storyRail.innerHTML = scenes.map(function (sc, i) {
+    var label = sc.getAttribute('data-label') || ('Frame ' + (i + 1));
+    var jump = sc.getAttribute('data-jump') || '0';
+    return '<button type="button" class="rail-btn' + (i === 0 ? ' is-active' : '') + '" data-jump="' + jump + '" aria-label="Jump to ' + label + '">' +
+      '<span class="rail-label">' + label + '</span><span class="rail-dot"></span></button>';
+  }).join('');
+  var railBtns = Array.prototype.slice.call(storyRail.querySelectorAll('.rail-btn'));
+  railBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = Number(btn.getAttribute('data-jump') || 0);
+      var span = Math.max(1, storySection.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: storySection.offsetTop + span * target, behavior: 'smooth' });
     });
-  } else if (canvas) {
-    // Initialize real-time Three.js PBR engine
-    var engine3d = initAnndeavour3D(canvas, { introDot: introDot, filmStage: filmStage });
-    if (introOrb) introOrb.style.display = 'none'; // Real 3D sphere handles detachment!
+  });
 
-    // Build right-edge chapter rail
-    rail.innerHTML = beats.map(function (b, i) {
-      var label = b.getAttribute('data-label') || ('Step ' + (i + 1));
-      return '<button type="button" class="rail-btn' + (i === 0 ? ' is-active' : '') + '" data-jump="' + i + '" aria-label="Jump to ' + label + '">' +
-        '<span class="rail-label">' + label + '</span><span class="rail-dot"></span></button>';
-    }).join('');
-    var railBtns = Array.prototype.slice.call(rail.querySelectorAll('.rail-btn'));
-    railBtns.forEach(function (btn, i) {
-      btn.addEventListener('click', function () {
-        var span = filmSection.offsetHeight - window.innerHeight;
-        // Map each beat evenly across 0.14..0.88 of the film scroll
-        var target = 0.14 + (i / Math.max(1, n - 1)) * 0.74;
-        window.scrollTo({ top: filmSection.offsetTop + span * target, behavior: 'smooth' });
+  if (!prefersReduced) {
+    var smoothStoryP = 0;
+    var targetStoryP = 0;
+    var smoothCloseP = 0;
+    var targetCloseP = 0;
+
+    var updateStory = function (p) {
+      var stRect = storyStage.getBoundingClientRect();
+      var stW = stRect.width;
+      var stH = stRect.height;
+
+      /* Opening wordmark fade & dot detachment -> Blender hero_sphere.webp */
+      var openOut = smooth((p - 0.008) / 0.048);
+      openingLetters.style.opacity = (1 - openOut).toFixed(3);
+      openingLetters.style.transform = 'translate3d(0,' + (-openOut * 20).toFixed(1) + 'px,0) scale(' + (1 - openOut * 0.05).toFixed(4) + ')';
+      openingCopy.style.opacity = (1 - smooth((p - 0.004) / 0.036)).toFixed(3);
+      openingCopy.style.transform = 'translate3d(0,' + (openOut * 16).toFixed(1) + 'px,0)';
+      scrollCue.style.opacity = (1 - smooth(p / 0.028)).toFixed(3);
+      openingLayer.style.pointerEvents = p < 0.038 ? 'auto' : 'none';
+
+      var dotRect = openingDot.getBoundingClientRect();
+      var startX = dotRect.left + dotRect.width * 0.5 - stRect.left;
+      var startY = dotRect.top + dotRect.height * 0.5 - stRect.top;
+      var startD = Math.max(10, dotRect.width);
+      var endPt = mapCoverPoint(stW, stH, HERO_SPHERE);
+
+      var flyT = easeInOutCubic((p - 0.014) / 0.052);
+      var arcY = Math.sin(flyT * Math.PI) * -Math.min(70, stH * 0.08);
+      var orbX = lerp(startX, endPt.x, flyT);
+      var orbY = lerp(startY, endPt.y, flyT) + arcY;
+      var orbD = lerp(startD, endPt.d, flyT);
+
+      // Hand off cleanly from SVG dot -> travelling GPU orb -> ray-traced hero sphere
+      openingDot.style.opacity = p <= 0.015 ? '1' : '0';
+      var showIntroOrb = p > 0.013 && p < 0.075;
+      var orbAlpha = showIntroOrb ? smooth((p - 0.013) / 0.008) * (1 - smooth((p - 0.064) / 0.010)) : 0;
+      placeOrb(introOrb, orbX, orbY, orbD, orbAlpha, flyT);
+
+      var heroPlateOp = smooth((p - 0.056) / 0.020) * (1 - smooth((p - 0.132) / 0.028));
+      heroSphereImg.style.opacity = heroPlateOp.toFixed(3);
+      heroSphereImg.style.transform = 'translate3d(0,-5%,0) scale(' + lerp(1.02, 1.0, smooth((p - 0.056) / 0.06)).toFixed(4) + ')';
+      stageGlow.style.opacity = (heroPlateOp * 0.72).toFixed(3);
+
+      /* Scene windows (p in [0..1]) */
+      var windows = [
+        [0.060, 0.020, 0.125, 0.155], // 1: Spark
+        [0.160, 0.024, 0.255, 0.285], // 2: Idea (Wireframe)
+        [0.290, 0.024, 0.380, 0.410], // 3: Look (Mist Moodboard)
+        [0.415, 0.024, 0.505, 0.535], // 4: Build (3D Flip)
+        [0.540, 0.024, 0.625, 0.655], // 5: Wiring (5 Spokes)
+        [0.660, 0.024, 0.748, 0.778], // 6: Launch (Toasts)
+        [0.782, 0.024, 0.868, 0.896], // 7: Events (Spotlight)
+        [0.900, 0.024, 0.985, 1.020]  // 8: Tiers (Blender slabs)
+      ];
+
+      var activeIdx = 0;
+      var bestOp = -1;
+      scenes.forEach(function (sc, i) {
+        var w = windows[i];
+        var op = bandOpacity(p, w[0], w[1], w[2], w[3]);
+        var local = clamp((p - w[0]) / Math.max(0.01, w[3] - w[0]), 0, 1);
+        var ty = lerp(18, -14, local);
+        sc.style.opacity = op.toFixed(3);
+        sc.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0)';
+        sc.style.pointerEvents = op > 0.5 ? 'auto' : 'none';
+        if (op > bestOp) { bestOp = op; activeIdx = i; }
       });
-    });
 
-    var updateOpening = function (p) {
-      siteNav.classList.toggle('is-intro', p < 0.045);
-      var letterOut = smooth(p / 0.052);
-      introLetters.style.opacity = (1 - letterOut).toFixed(3);
-      introLetters.style.transform = 'translate3d(0,' + (-letterOut * 18).toFixed(1) + 'px,0) scale(' + (1 - letterOut * 0.04).toFixed(4) + ')';
-      introCopy.style.opacity = (1 - smooth(p / 0.040)).toFixed(3);
-      introCopy.style.transform = 'translate3d(0,' + (letterOut * 14).toFixed(1) + 'px,0)';
-      introCue.style.opacity = (1 - smooth(p / 0.028)).toFixed(3);
-      logoIntro.style.pointerEvents = p < 0.04 ? 'auto' : 'none';
-      // Hide flat SVG dot exactly when the real 3D sphere takes over
-      introDot.style.opacity = p <= 0.020 ? '1' : '0';
+      /* Scene 2: Wireframe SVG line drawing */
+      var s2t = clamp((p - 0.168) / 0.068, 0, 1);
+      var leadT = easeOutCubic(clamp(s2t / 0.45, 0, 1));
+      wireLead.style.strokeDashoffset = (wireLeadLen * (1 - leadT)).toFixed(1);
+      if (wireDot && wireLead.getPointAtLength) {
+        try {
+          var pt = wireLead.getPointAtLength(wireLeadLen * leadT);
+          wireDot.setAttribute('cx', pt.x.toFixed(1));
+          wireDot.setAttribute('cy', pt.y.toFixed(1));
+        } catch (e) {}
+      }
+      var frameDrawT = easeOutCubic(clamp((s2t - 0.18) / 0.78, 0, 1));
+      wireDraws.forEach(function (d) {
+        d.el.style.strokeDashoffset = (d.len * (1 - frameDrawT)).toFixed(1);
+      });
+
+      /* Scene 3: Seamless Mist light-band contrast + moodboard snap */
+      var mistOp = bandOpacity(p, 0.285, 0.032, 0.378, 0.415);
+      stageMistBg.style.opacity = mistOp.toFixed(3);
+      var onLight = mistOp > 0.52;
+      storyRail.classList.toggle('is-light', onLight);
+
+      var s3t = easeOutCubic(clamp((p - 0.300) / 0.056, 0, 1));
+      moodSwatches.style.transform = 'translate3d(' + lerp(-24, 0, s3t).toFixed(1) + 'px,' + lerp(-12, 0, s3t).toFixed(1) + 'px,0)';
+      moodType.style.transform = 'translate3d(' + lerp(28, 0, s3t).toFixed(1) + 'px,' + lerp(-18, 0, s3t).toFixed(1) + 'px,0)';
+      moodBrowser.style.transform = 'translate3d(0,' + lerp(20, 0, s3t).toFixed(1) + 'px,0) scale(' + lerp(0.95, 1, s3t).toFixed(4) + ')';
+
+      /* Scene 4: 3D CSS perspective card flip code -> devices */
+      var flipT = easeInOutCubic(clamp((p - 0.432) / 0.056, 0, 1));
+      buildFlipCard.style.transform = 'rotateY(' + (flipT * 180).toFixed(2) + 'deg)';
+
+      /* Scene 5: 5 animated SVG wiring spokes */
+      var s5t = clamp((p - 0.548) / 0.056, 0, 1);
+      wireSpokes.forEach(function (sp) {
+        var st = clamp((s5t - sp.idx * 0.11) / 0.44, 0, 1);
+        sp.el.style.strokeDashoffset = (sp.len * (1 - easeOutCubic(st))).toFixed(1);
+        if (wireNodes[sp.idx]) {
+          wireNodes[sp.idx].classList.toggle('is-lit', st > 0.78);
+        }
+      });
+
+      /* Scene 6: Staggered launch notification cards */
+      var s6t = clamp((p - 0.668) / 0.055, 0, 1);
+      toastCards.forEach(function (tc, i) {
+        var tt = easeOutCubic(clamp((s6t - i * 0.22) / 0.48, 0, 1));
+        tc.style.opacity = tt.toFixed(3);
+        tc.style.transform = 'translate3d(' + lerp(24, 0, tt).toFixed(1) + 'px,' + lerp(10, 0, tt).toFixed(1) + 'px,0)';
+      });
+
+      /* Scene 8: Ray-traced Blender tier_slabs.webp */
+      var slabsOp = smooth((p - 0.892) / 0.032) * (1 - smooth((p - 0.990) / 0.020));
+      tierSlabsImg.style.opacity = slabsOp.toFixed(3);
+      tierSlabsImg.style.transform = 'scale(' + lerp(1.05, 1.0, smooth((p - 0.892) / 0.075)).toFixed(4) + ')';
+
+      /* Rail state + exit fade into white #services */
+      var railIn = smooth((p - 0.055) / 0.035);
+      storyRail.style.opacity = railIn.toFixed(3);
+      storyRail.style.pointerEvents = railIn > 0.4 ? 'auto' : 'none';
+      railBtns.forEach(function (btn, i) { btn.classList.toggle('is-active', i === activeIdx); });
+
+      var exitT = smooth((p - 0.972) / 0.028);
+      storyExitFade.style.opacity = exitT.toFixed(3);
+
+      /* Keep nav harmonized across dark/light transitions */
+      siteNav.classList.toggle('is-intro', p < 0.042 && window.scrollY < 400);
+      var inStoryOnLight = storySection.getBoundingClientRect().bottom > 80 && onLight;
+      var inLightBands = false;
+      var srvTop = document.getElementById('services').getBoundingClientRect().top;
+      var contactTop = closeSection.getBoundingClientRect().top;
+      if (srvTop < 64 && contactTop > 64) inLightBands = true;
+      siteNav.classList.toggle('is-on-light', inStoryOnLight || inLightBands);
     };
 
-    var updateBeats = function (p) {
-      var storyT = clamp((p - 0.14) / 0.76, 0, 1);
-      var pos = storyT * (n - 1);
-      var introIn = smooth((p - 0.115) / 0.045);
-      var activeIdx = clamp(Math.round(pos), 0, n - 1);
+    var updateClose = function (cp) {
+      if (window.innerWidth <= 760) return;
 
-      rail.style.opacity = introIn.toFixed(3);
-      rail.style.pointerEvents = introIn > 0.4 ? 'auto' : 'none';
+      /* Frame 11: Ann + endeavour. split & rejoin (cp 0.06 -> 0.46) */
+      var nameIn = smooth((cp - 0.02) / 0.10) * (1 - smooth((cp - 0.42) / 0.10));
+      nameStory.style.opacity = nameIn.toFixed(3);
+      var splitOpen = smooth((cp - 0.08) / 0.12) * (1 - smooth((cp - 0.34) / 0.12));
+      var spread = splitOpen * Math.min(46, window.innerWidth * 0.035);
+      nsAnn.style.transform = 'translate3d(' + (-spread).toFixed(1) + 'px,0,0)';
+      nsEnd.style.transform = 'translate3d(' + spread.toFixed(1) + 'px,0,0)';
+      nsPlus.style.opacity = splitOpen.toFixed(3);
+      nsPlus.style.transform = 'scale(' + lerp(0.5, 1, splitOpen).toFixed(3) + ')';
+      nsDot.style.opacity = (1 - splitOpen * 0.65).toFixed(3);
+      nameMeanings.style.opacity = splitOpen.toFixed(3);
+      nameMeanings.style.transform = 'translate3d(0,' + lerp(16, 0, splitOpen).toFixed(1) + 'px,0)';
 
-      beats.forEach(function (beat, i) {
-        var dist = pos - i;
-        var absD = Math.abs(dist);
-        var op = 1 - smooth((absD - 0.18) / 0.24);
-        if (i === 0) op *= introIn;
-        if (i === n - 1) op *= (1 - smooth((p - 0.945) / 0.025));
-        var ty = dist * -24;
-        beat.style.opacity = op.toFixed(3);
-        beat.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0)';
-        beat.style.pointerEvents = op > 0.55 ? 'auto' : 'none';
-        if (railBtns[i]) railBtns[i].classList.toggle('is-active', i === activeIdx);
-      });
-
-      // Circle iris transition delayed to 0.96 -> 1.00 so the anndeavour. pull-back reveal holds unobstructed!
-      var irisT = clamp((p - 0.96) / 0.04, 0, 1);
-      iris.style.clipPath = 'circle(' + (easeInOutCubic(irisT) * 145).toFixed(2) + '% at 50% 50%)';
-    };
-
-    var updateClosingBookend = function (cp) {
-      if (window.innerWidth <= 720) {
-        closeLetters.style.opacity = '1';
-        closeLetters.style.transform = 'translate3d(0,0,0)';
-        closeDot.style.opacity = '1';
-        closeMeaning.style.opacity = '1';
-        closeMeaning.style.transform = 'translate3d(0,0,0)';
-        contactLayout.style.opacity = '1';
-        contactLayout.style.transform = 'translate3d(0,0,0)';
-        closeScrim.style.opacity = '0.78';
-        closeImg.style.opacity = '0.52';
-        placeOrb(closeOrb, 0, 0, 10, 0, 0);
-        return;
-      }
-
-      var stageRect = closeStage.getBoundingClientRect();
+      /* Frame 12: Blender close_sphere.webp -> orb glides into closing logo dot */
+      var cRect = closeStage.getBoundingClientRect();
+      var startPt = mapCoverPoint(cRect.width, cRect.height, CLOSE_SPHERE);
       var dotRect = closeDot.getBoundingClientRect();
-      var startPt = mapCoverPoint(stageRect.width, stageRect.height, K9_SPHERE);
-      var endX = dotRect.left + dotRect.width * 0.5 - stageRect.left;
-      var endY = dotRect.top + dotRect.height * 0.5 - stageRect.top;
+      var endX = dotRect.left + dotRect.width * 0.5 - cRect.left;
+      var endY = dotRect.top + dotRect.height * 0.5 - cRect.top;
       var endD = Math.max(8, dotRect.width);
 
-      var ft = easeInOutCubic((cp - 0.14) / 0.48);
-      var arc = Math.sin(ft * Math.PI) * -Math.min(72, stageRect.height * 0.08);
+      var finalT = smooth((cp - 0.46) / 0.12);
+      closeFinal.style.opacity = finalT.toFixed(3);
+      closeFinal.style.pointerEvents = finalT > 0.5 ? 'auto' : 'none';
+
+      var imgFade = 1 - smooth((cp - 0.40) / 0.16);
+      // Keep the resting sphere softly recessed during Frame 11 split copy so letters stay razor sharp
+      var splitRecess = 1 - 0.62 * nameIn;
+      closeSphereImg.style.opacity = (imgFade * 0.94 * splitRecess).toFixed(3);
+      closeScrim.style.opacity = lerp(0.28 + 0.44 * nameIn, 0.90, smooth((cp - 0.42) / 0.24)).toFixed(3);
+
+      var ft = easeInOutCubic(clamp((cp - 0.44) / 0.30, 0, 1));
+      var arc = Math.sin(ft * Math.PI) * -Math.min(68, cRect.height * 0.08);
       var cx = lerp(startPt.x, endX, ft);
       var cy = lerp(startPt.y, endY, ft) + arc;
       var diam = lerp(startPt.d, endD, ft);
+      var showOrb = cp > 0.42 && cp < 0.78;
+      var orbOp = showOrb ? smooth((cp - 0.42) / 0.06) * (1 - smooth((cp - 0.72) / 0.06)) : 0;
+      placeOrb(closeOrb, cx, cy, diam, orbOp, 1 - ft * 0.85);
 
-      var k9Fade = 1 - smooth((cp - 0.10) / 0.12);
-      closeImg.style.opacity = (k9Fade * 0.96).toFixed(3);
-      closeScrim.style.opacity = lerp(0.10, 0.90, smooth((cp - 0.16) / 0.42)).toFixed(3);
-
-      var showOrb = cp > 0.10 && cp < 0.66;
-      var orbOp = smooth((cp - 0.10) / 0.06) * (1 - smooth((cp - 0.59) / 0.06));
-      var gloss = 1 - smooth((cp - 0.26) / 0.30);
-      if (showOrb) {
-        placeOrb(closeOrb, cx, cy, diam, orbOp, gloss);
-      } else {
-        placeOrb(closeOrb, 0, 0, 10, 0, 0);
-      }
-
-      closeDot.style.opacity = smooth((cp - 0.59) / 0.06).toFixed(3);
-      var lt = smooth((cp - 0.42) / 0.24);
+      closeDot.style.opacity = smooth((cp - 0.71) / 0.06).toFixed(3);
+      var lt = smooth((cp - 0.54) / 0.18);
       closeLetters.style.opacity = lt.toFixed(3);
-      closeLetters.style.transform = 'translate3d(' + (-16 * (1 - lt)).toFixed(1) + 'px,0,0)';
-      var mt = smooth((cp - 0.58) / 0.20);
-      closeMeaning.style.opacity = mt.toFixed(3);
-      closeMeaning.style.transform = 'translate3d(0,' + (10 * (1 - mt)).toFixed(1) + 'px,0)';
-      var ct = smooth((cp - 0.64) / 0.22);
+      closeLetters.style.transform = 'translate3d(' + (-14 * (1 - lt)).toFixed(1) + 'px,0,0)';
+      var ct = smooth((cp - 0.62) / 0.20);
       contactLayout.style.opacity = ct.toFixed(3);
       contactLayout.style.transform = 'translate3d(0,' + (16 * (1 - ct)).toFixed(1) + 'px,0)';
     };
@@ -399,62 +551,58 @@ import { initAnndeavour3D } from './scene3d.js';
       var docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       progressFill.style.transform = 'scaleX(' + clamp(window.scrollY / docMax, 0, 1).toFixed(4) + ')';
       siteNav.classList.toggle('is-scrolled', window.scrollY > 24);
-      if (processSection && processLineFill) {
+
+      if (processSection && processCurve) {
         var pr = processSection.getBoundingClientRect();
-        var pt = clamp((window.innerHeight * 0.72 - pr.top) / Math.max(1, pr.height * 0.65), 0.08, 1);
-        processLineFill.style.transform = 'scaleX(' + pt.toFixed(3) + ')';
+        var pt = clamp((window.innerHeight * 0.74 - pr.top) / Math.max(1, pr.height * 0.72), 0.04, 1);
+        processCurve.style.strokeDashoffset = (processLen * (1 - pt)).toFixed(1);
+        if (processRunner && processCurve.getPointAtLength) {
+          try {
+            var rp = processCurve.getPointAtLength(processLen * pt);
+            processRunner.setAttribute('cx', rp.x.toFixed(1));
+            processRunner.setAttribute('cy', rp.y.toFixed(1));
+          } catch (e) {}
+        }
         stepItems.forEach(function (el, i) {
-          el.classList.toggle('is-reached', pt >= i / Math.max(1, stepItems.length - 1) - 0.04);
+          el.classList.toggle('is-reached', pt >= i / Math.max(1, stepItems.length - 1) - 0.05);
         });
       }
     };
 
     var readTargets = function () {
-      var fRect = filmSection.getBoundingClientRect();
-      var fSpan = Math.max(1, filmSection.offsetHeight - window.innerHeight);
-      targetFilmP = clamp(-fRect.top / fSpan, 0, 1);
+      var fRect = storySection.getBoundingClientRect();
+      var fSpan = Math.max(1, storySection.offsetHeight - window.innerHeight);
+      targetStoryP = clamp(-fRect.top / fSpan, 0, 1);
       var cRect = closeSection.getBoundingClientRect();
       var cSpan = Math.max(1, closeSection.offsetHeight - window.innerHeight);
       targetCloseP = clamp(-cRect.top / cSpan, 0, 1);
     };
 
-    var onResize = function () {
-      var w = filmStage.clientWidth, h = filmStage.clientHeight;
-      if (engine3d) engine3d.resize(w, h);
+    var loop = function () {
       readTargets();
-      smoothFilmP = targetFilmP;
-      smoothCloseP = targetCloseP;
-    };
-
-    // Continuous 60-120fps render loop (keeps gyro, ripples, embers, and parallax alive!)
-    var startT = performance.now();
-    var loop = function (now) {
-      readTargets();
-      var df = targetFilmP - smoothFilmP;
+      var ds = targetStoryP - smoothStoryP;
       var dc = targetCloseP - smoothCloseP;
-      smoothFilmP = Math.abs(df) < 0.0003 ? targetFilmP : smoothFilmP + df * 0.18;
+      smoothStoryP = Math.abs(ds) < 0.0003 ? targetStoryP : smoothStoryP + ds * 0.18;
       smoothCloseP = Math.abs(dc) < 0.0003 ? targetCloseP : smoothCloseP + dc * 0.18;
-
-      // Render 3D stage only while near viewport so GPU stays cool when reading below
-      var fRect = filmSection.getBoundingClientRect();
-      if (engine3d && fRect.bottom > -200 && fRect.top < window.innerHeight + 200) {
-        engine3d.update(smoothFilmP, (now - startT) * 0.001);
-      }
-
-      updateOpening(smoothFilmP);
-      updateBeats(smoothFilmP);
-      updateClosingBookend(smoothCloseP);
+      updateStory(smoothStoryP);
+      updateClose(smoothCloseP);
       updateGlobal();
       window.requestAnimationFrame(loop);
     };
 
-    onResize();
-    window.addEventListener('resize', onResize, { passive: true });
+    readTargets();
+    smoothStoryP = targetStoryP;
+    smoothCloseP = targetCloseP;
+    window.addEventListener('resize', function () {
+      readTargets();
+      smoothStoryP = targetStoryP;
+      smoothCloseP = targetCloseP;
+    }, { passive: true });
     window.requestAnimationFrame(loop);
   }
 
   /* ------------------------------------------------------------------
-     3. Editorial reveals
+     3. Editorial scroll reveals
      ------------------------------------------------------------------ */
   if ('IntersectionObserver' in window && !prefersReduced) {
     var io = new IntersectionObserver(function (entries) {
@@ -464,7 +612,7 @@ import { initAnndeavour3D } from './scene3d.js';
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.16 });
+    }, { threshold: 0.14 });
     document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
   } else {
     document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-visible'); });
