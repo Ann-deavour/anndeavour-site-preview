@@ -1,0 +1,52 @@
+{
+  "framesPattern": "media/film/frame_{n}.webp",
+  "frameCount": 862,
+  "padLength": 4,
+  "clips": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7"
+  ],
+  "totalMB": 6.41,
+  "renderedClips": [
+    {
+      "clip": "c2",
+      "status": "ok",
+      "minutes": 15.2
+    },
+    {
+      "clip": "c3",
+      "status": "ok",
+      "minutes": 15.3
+    },
+    {
+      "clip": "c4",
+      "status": "ok",
+      "minutes": 15.2
+    },
+    {
+      "clip": "c5",
+      "status": "ok",
+      "minutes": 15.2
+    },
+    {
+      "clip": "c6",
+      "status": "ok",
+      "minutes": 15.2
+    },
+    {
+      "clip": "c7",
+      "status": "ok",
+      "minutes": 15.2
+    },
+    {
+      "clip": "c8",
+      "status": "ok",
+      "minutes": 15.3
+    }
+  ]
+}
