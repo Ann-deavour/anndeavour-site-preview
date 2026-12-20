@@ -14,6 +14,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#services">Skip to content</a>
@@ -93,39 +101,30 @@
         <!-- Travelling magenta orb: seamlessly bridges the logo dot <-> glossy 3D sphere in k1 -->
         <div class="travel-orb" id="introOrb" aria-hidden="true"></div>
 
-        <!-- Chapter overlays smoothly scrubbed by scroll progress -->
+        <!-- Reworked sculptural storyboard overlays (continuously scrubbed) -->
         <div class="film-overlays" id="filmOverlays">
-          <!-- Step 0: k1 (The spark) -->
-          <article class="film-beat" data-step="0" data-src="media/frames/k1.webp" data-label="Spark">
+          <!-- Act 0: The Origin (dot lands in ripple rings) -->
+          <article class="film-beat" data-step="0" data-src="media/frames/k1.webp" data-label="Origin">
             <div class="beat-hero-top">
-              <h2>Every big thing starts as a dot<span class="dot-round" aria-hidden="true"></span></h2>
-              <p class="beat-sub">The full stop in our mark leaves the page and sets everything in motion.</p>
+              <h2>Every big thing starts as a point of focus<span class="dot-round" aria-hidden="true"></span></h2>
+              <p class="beat-sub">The full stop in our mark steps off the page and sets everything in motion.</p>
             </div>
           </article>
 
-          <!-- Step 1: k2 (The idea) -->
-          <article class="film-beat" data-step="1" data-src="media/frames/k2.webp" data-label="Idea">
+          <!-- Act 1: The Horizon (perspective blades clear the noise) -->
+          <article class="film-beat" data-step="1" data-src="media/frames/k2.webp" data-label="Clarity">
             <div class="beat-inner beat-left">
-              <h2>You bring the idea.</h2>
-              <p class="beat-sub">Discovery calls, clear written briefs, and market trend reviews turn rough ambition into a single focused direction.</p>
+              <h2>First, we clear the noise.</h2>
+              <p class="beat-sub">Discovery calls, sharp written briefs and market trend reviews align rough ambition into one calm direction.</p>
               <p class="beat-sell">Discovery · Written brief · Market trend review</p>
             </div>
           </article>
 
-          <!-- Step 2: k3 (The wireframe) -->
-          <article class="film-beat" data-step="2" data-src="media/frames/k3.webp" data-label="Structure">
-            <div class="beat-inner beat-right">
-              <h2>One line becomes structure.</h2>
-              <p class="beat-sub">Every page is mapped around what your visitor needs to understand and do next — before a single colour is chosen.</p>
-              <p class="beat-sell">Information architecture · Concept stage</p>
-            </div>
-          </article>
-
-          <!-- Step 3: k4 (The look) -->
-          <article class="film-beat" data-step="3" data-src="media/frames/k4.webp" data-label="Design">
+          <!-- Act 2: The Monolith (glass & titanium form + lens rings) -->
+          <article class="film-beat" data-step="2" data-src="media/frames/k4.webp" data-label="Form">
             <div class="beat-inner beat-left">
-              <h2>We give it a look people remember.</h2>
-              <p class="beat-sub">Typography, colour systems, photo direction and brand kits built to hold up on real phones and big screens alike.</p>
+              <h2>Then we shape something unmistakable.</h2>
+              <p class="beat-sub">Original brand systems, type direction and sculptural layouts built to hold attention on every screen.</p>
               <div class="hud-chip hud-swatches" aria-hidden="true">
                 <div class="swatch-row">
                   <i style="background:#0B0B0C"></i>
@@ -138,31 +137,32 @@
                   <span>Inter 400</span>
                 </div>
               </div>
-              <p class="beat-sell">Brand and graphic design · Websites</p>
+              <p class="beat-sell">Brand design · Art direction · Websites</p>
             </div>
           </article>
 
-          <!-- Step 4: k5 (The build) -->
-          <article class="film-beat beat-split-tb" data-step="4" data-src="media/frames/k5.webp" data-label="Build">
-            <div class="beat-top-center">
-              <h2>Then we make it work.</h2>
-              <p class="beat-sub">Fast, responsive builds across websites, online stores, web apps and timed online exams.</p>
+          <!-- Act 3: The Engine (exploded hardware teardown) -->
+          <article class="film-beat beat-split-tb" data-step="3" data-src="media/frames/k5.webp" data-label="Engine">
+            <div class="beat-inner beat-right">
+              <h2>Engineered down to every layer.</h2>
+              <p class="beat-sub">Fast, clean builds across websites, online stores, custom portals and timed online exams — tested on real phones.</p>
+              <p class="beat-sell">Websites · Online stores · Apps · Exams</p>
             </div>
             <div class="beat-bottom-center">
               <div class="hud-pills" aria-hidden="true">
-                <span>Websites</span>
-                <span>Online stores</span>
-                <span>Apps &amp; portals</span>
-                <span>Quizzes &amp; exams</span>
+                <span>Sapphire UI</span>
+                <span>Machined chassis</span>
+                <span>Clean code</span>
+                <span>Zero bloat</span>
               </div>
             </div>
           </article>
 
-          <!-- Step 5: k6 (The wiring) -->
-          <article class="film-beat beat-split-tb" data-step="5" data-src="media/frames/k6.webp" data-label="Wire">
+          <!-- Act 4: The Constellation (kinetic gimbal gyro + 5 light arcs) -->
+          <article class="film-beat beat-split-tb" data-step="4" data-src="media/frames/k6.webp" data-label="Systems">
             <div class="beat-top-center">
-              <h2>And wire it into your business.</h2>
-              <p class="beat-sub">Payments, WhatsApp ordering, courier APIs, email and sheets connected into one clean flow.</p>
+              <h2>Connected to run without friction.</h2>
+              <p class="beat-sub">WhatsApp ordering, payments, courier APIs, email and sheets linked into one seamless flow.</p>
             </div>
             <div class="beat-bottom-center">
               <div class="hud-pills hud-nodes" aria-hidden="true">
@@ -175,11 +175,11 @@
             </div>
           </article>
 
-          <!-- Step 6: k7 (Launch day & off the screen) -->
-          <article class="film-beat" data-step="6" data-src="media/frames/k7.webp" data-label="Launch">
+          <!-- Act 5: The Stage (cathedral volumetric spotlight + embers) -->
+          <article class="film-beat" data-step="5" data-src="media/frames/k7.webp" data-label="Stage">
             <div class="beat-inner beat-left">
-              <h2>Live. And off the screen too.</h2>
-              <p class="beat-sub">Launches tuned for speed, search and photo retouching — plus posters, registrations and programmes we plan and run.</p>
+              <h2>Built for the moment the lights turn on.</h2>
+              <p class="beat-sub">Launch tuning, search foundations, photo retouching and short films — plus events and programmes we plan and run.</p>
               <div class="hud-stack" aria-hidden="true">
                 <div class="hud-toast">
                   <span class="hud-toast-dot"></span>
@@ -196,14 +196,14 @@
                   </div>
                 </div>
               </div>
-              <p class="beat-sell">Launch · SEO &amp; content · Events &amp; programmes</p>
+              <p class="beat-sell">Launch · SEO · Films · Events &amp; programmes</p>
             </div>
           </article>
 
-          <!-- Step 7: k8 (Three pillars -> tiers handoff) -->
-          <article class="film-beat" data-step="7" data-src="media/frames/k8.webp" data-label="Tiers">
+          <!-- Act 6: The Ascent (three monumental plinths -> iris reveal) -->
+          <article class="film-beat" data-step="6" data-src="media/frames/k8.webp" data-label="Ascent">
             <div class="beat-inner beat-left">
-              <h2>Three ways to work with us.</h2>
+              <h2>Choose how deep we go.</h2>
               <p class="beat-sub">Essential, Premium and Signature. Every tier moves fast; the difference is how deep we go, not how carefully we work.</p>
               <div class="hero-actions">
                 <a class="btn btn-light" href="#web-design">Compare the tiers</a>
@@ -426,18 +426,6 @@
     </div>
   </footer>
 
-  <!--
-    Film swap config:
-    Once the 8 ComfyUI fl2v clips are joined into a 48 fps sequence of WebP frames,
-    place them in media/film/frame_0001.webp ... and set framesPattern/frameCount below.
-  -->
-  <script>
-    window.ANNDEAVOUR_FILM_CONFIG = {
-      framesPattern: 'media/film/frame_{n}.webp',
-      frameCount: 862,
-      padLength: 4
-    };
-  </script>
-  <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
