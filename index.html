@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Anndeavour Studio — Every scroll writes our name</title>
+  <title>Anndeavour Studio — Brands, websites, stores and apps</title>
   <meta name="description" content="Anndeavour Studio designs brands, builds websites, online stores and custom software, and runs events and programmes. Relentless in craft, creative to stand out. Based in India, working worldwide.">
   <meta name="theme-color" content="#0B0B0C">
   <meta property="og:title" content="Anndeavour Studio">
-  <meta property="og:description" content="One dot, twelve scenes, one hidden word. Brands, websites, stores, apps and events — relentless like en-deavour, creative to stand out.">
+  <meta property="og:description" content="One dot, twelve chapters, one hidden word. Brands, websites, stores, apps and events — relentless like en-deavour, creative to stand out.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0B0C'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23E8407F'/%3E%3C/svg%3E">
-  <link rel="preload" as="fetch" href="media/spline/anndeavour_spline.json" crossorigin>
+  <link rel="preload" as="image" href="media/wall/f001.webp" type="image/webp">
+  <link rel="preload" as="image" href="media/wall/f130.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
@@ -61,90 +62,58 @@
 
   <main id="top">
     <!-- ================================================================
-         CONTINUOUS SINGLE-WORLD CAMERA RIDE
-         10 letters + round dot: every scene traces one part of `anndeavour.`
-         Camera stays close during scroll -> pulls overhead at the end to
-         reveal the entire trail spells `anndeavour.`, then morphs cleanly
-         into the official Sora SemiBold brand wordmark!
+         12-CHAPTER UPRIGHT 3D SHOWCASE WALL (Cycles OptiX Scroll Film)
+         Every screen stands upright & readable facing the viewer.
+         The live round magenta dot trails across all 10 chapters, then
+         pulls straight back to reveal the entire line spells `anndeavour.`
          ================================================================ -->
     <section class="story-section" id="story" aria-label="Anndeavour Studio scroll story">
       <div class="story-stage" id="storyStage">
-        <!-- Subtle drafting grid drifting with camera -->
-        <div class="draft-grid" id="draftGrid" aria-hidden="true"></div>
+        <h1 class="sr-only">Anndeavour Studio — Relentless like en-deavour, creative to stand out. Brands, websites, online stores, apps and events.</h1>
 
-        <!-- The single continuous SVG path world tracked by a GPU camera -->
-        <svg class="world-svg" id="worldSvg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <g id="camGroup">
-            <!-- Soft subtle bloom underlay (fades in slightly stronger on final word reveal) -->
-            <path id="trailGlow" fill="none" stroke="#E8407F" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" filter="url(#ribbonGlow)"/>
-            <!-- Crisp silky primary magenta trail drawn by the rolling dot -->
-            <path id="trailPath" fill="none" stroke="#E8407F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Subtle station marker rings lit up as the dot passes each letter -->
-            <g id="stationDots"></g>
-            <!-- Final full-stop dot anchor (lights up as dot completes `anndeavour.`) -->
-            <circle id="finalDotCircle" cx="2091" cy="300.6" r="24" fill="#E8407F" opacity="0"/>
-            <!-- The living rolling magenta dot -->
-            <g id="heroDotGroup">
-              <circle r="22" fill="#E8407F" opacity="0.24"/>
-              <circle r="11" fill="#E8407F"/>
-              <circle cx="-3.5" cy="-3.5" r="3.2" fill="#FFFFFF" opacity="0.72"/>
-            </g>
-          </g>
-        </svg>
+        <canvas class="wall-canvas" id="wallCanvas" aria-hidden="true"></canvas>
+        <img class="wall-poster" id="wallPoster" src="media/wall/f001.webp" alt="" aria-hidden="true" decoding="async">
+        <div class="wall-vignette" aria-hidden="true"></div>
 
-        <!-- OPENING: Full official wordmark -> dot detaches onto the secret path -->
+        <!-- OPENING: Quiet tagline + CTAs framed cleanly beneath the 3D wordmark -->
         <div class="opening-layer" id="openingLayer">
-          <div class="opening-inner">
-            <h1 class="sr-only">Anndeavour Studio — Relentless like en-deavour, creative to stand out. Scroll to trace our story.</h1>
-            <svg class="opening-wm" viewBox="0 0 1180 150" aria-hidden="true">
-              <g transform="translate(-7.20,146.00)">
-                <g id="openingLetters"><use href="#wm-letters"/></g>
-                <circle id="openingDot" cx="1172" cy="-15" r="15" fill="#E8407F"/>
-              </g>
-            </svg>
-            <div class="opening-copy" id="openingCopy">
-              <p class="opening-lede">Relentless like <em>en-deavour</em>. Creative to stand out.</p>
-              <div class="opening-actions">
-                <a class="btn btn-light" href="#contact">Start a project</a>
-                <a class="btn btn-ghost" href="#web-design">See the three ways we work</a>
-              </div>
-              <p class="opening-hint">Follow the dot — every scene leaves a line.</p>
+          <div class="opening-bottom" id="openingCopy">
+            <p class="opening-lede">Relentless like <em>en-deavour</em>. Creative to stand out.</p>
+            <div class="opening-actions">
+              <a class="btn btn-light" href="#contact">Start a project</a>
+              <a class="btn btn-ghost" href="#web-design">See pricing</a>
             </div>
           </div>
           <div class="scroll-cue" id="scrollCue" aria-hidden="true">
-            <span>Scroll to trace</span>
+            <span>Scroll to explore</span>
             <i class="scroll-cue-line"></i>
           </div>
         </div>
 
-        <!-- Contextual floating story card (sits cleanly beside the live camera trail, never blocks the stroke!) -->
+        <!-- Contextual floating Sora short phrase sitting cleanly above the upright displays -->
         <div class="hud-story" id="hudStory" aria-live="polite">
           <div class="hud-meta">
-            <span class="hud-count" id="hudCount">01 / 11</span>
+            <span class="hud-count" id="hudCount">01 / 10</span>
             <span class="hud-dot" aria-hidden="true"></span>
-            <span class="hud-service" id="hudService">Brand intro</span>
+            <span class="hud-service" id="hudService">Discovery · Brief · Market trend review</span>
           </div>
-          <h2 id="hudTitle">Every big thing starts as a dot<span class="dot-round" aria-hidden="true"></span></h2>
+          <h2 id="hudTitle">You bring the idea<span class="dot-round" aria-hidden="true"></span></h2>
           <p id="hudSub">One unbroken line carried from the first sketch to launch.</p>
-          <div class="hud-artifact" id="hudArtifact"></div>
         </div>
 
-        <!-- GRAND PULLBACK REVEAL -> TRANSITIONS INTO OFFICIAL BRAND WORDMARK -->
+        <!-- GRAND PULLBACK REVEAL -> full upright `anndeavour.` wall -->
         <div class="reveal-overlay" id="revealOverlay">
-          <p class="reveal-caption" id="revealCaption">Every step traced our name<span class="dot-round" aria-hidden="true"></span></p>
-          <div class="reveal-wm-wrap" id="revealWmWrap">
-            <svg class="reveal-wm" viewBox="0 0 1180 150" aria-label="anndeavour.">
-              <use href="#wm"/>
-            </svg>
+          <div class="reveal-bottom" id="revealWmWrap">
+            <p class="reveal-caption" id="revealCaption">Every step traced our name<span class="dot-round" aria-hidden="true"></span></p>
             <p class="reveal-sub">Relentless like <strong>en-deavour</strong>. Creative to stand out.</p>
             <div class="reveal-actions">
               <a class="btn btn-light" href="#contact">Let’s start yours</a>
-              <a class="btn btn-ghost" href="#web-design">See the three tiers</a>
+              <a class="btn btn-ghost" href="#web-design">See pricing</a>
             </div>
           </div>
         </div>
 
-        <!-- Minimal chapter progress rail + quick jump to reveal -->
+        <!-- Minimal chapter progress rail + quick reveal jump -->
         <div class="story-bottom-bar" id="storyBottomBar">
           <div class="letter-dots" id="letterDots" aria-label="Story progress"></div>
           <button type="button" class="skip-reveal-btn" id="jumpRevealBtn">Reveal the word</button>

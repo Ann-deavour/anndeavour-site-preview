@@ -168,100 +168,37 @@
   });
 
   /* ------------------------------------------------------------------
-     2. Continuous Camera-Ride Word-Path Engine (10 letters + full stop)
+     2. 12-Chapter Upright 3D Showcase Wall Scroll-Film Engine
+     Progressive WebP <canvas> scrubber (130 frames sampled from 260
+     Cycles OptiX renders). Zero video decode stutter on mobile Safari.
      ------------------------------------------------------------------ */
   var STORY_BEATS = [
-    {
-      service: 'Discovery · Brief · Market trend review',
-      title: 'You bring the idea',
-      sub: 'Every project starts as one clear dot — then we map structure, pages and direction before styling a single pixel.',
-      html: '<span class="art-pill is-accent"><i class="art-dot"></i> Discovery</span><span class="art-pill">Brief</span><span class="art-pill">Market trend review</span>'
-    },
-    {
-      service: 'Brand and graphic design · Websites',
-      title: 'We give it a look people remember',
-      sub: 'Disciplined colour, crisp Sora & Inter type, and unmistakable identity snapped cleanly into place.',
-      html: '<span class="art-pill"><i class="art-swatch" style="background:#0B0B0C"></i>#0B0B0C</span>' +
-            '<span class="art-pill"><i class="art-swatch" style="background:#FFFFFF;box-shadow:inset 0 0 0 1px #E5E5EA"></i>#FFFFFF</span>' +
-            '<span class="art-pill"><i class="art-swatch" style="background:#636366"></i>#636366</span>' +
-            '<span class="art-pill is-accent"><i class="art-swatch" style="background:#E8407F"></i>#D6246E</span>'
-    },
-    {
-      service: 'Websites · Online stores · Apps · Exams',
-      title: 'Then we make it work',
-      sub: 'Clean code built for real phones — storefronts, portals, timed exams and fast custom apps.',
-      html: '<span class="art-card is-mist"><i class="art-dot"></i><b>Storefront</b><small>Bag (1) · ₹3,499</small></span><span class="art-pill">Member portal</span><span class="art-pill">Timed exam</span>'
-    },
-    {
-      service: 'Automation and integrations',
-      title: 'And wire it into your business',
-      sub: 'Five connections wired into one flow so orders, enquiries and sheets never get typed twice.',
-      html: '<span class="art-pill is-accent">WhatsApp</span><span class="art-pill is-accent">Payments</span><span class="art-pill is-accent">Courier</span><span class="art-pill is-accent">Email</span><span class="art-pill is-accent">Sheets</span>'
-    },
-    {
-      service: 'Launch · Growth and SEO · Content',
-      title: 'Live. And it shows',
-      sub: 'Domain switched over, analytics active and search ready — real orders and enquiries start arriving.',
-      html: '<span class="art-card"><i class="art-dot"></i><b>New order</b><small>₹3,499</small></span><span class="art-card"><i class="art-dot"></i><b>New enquiry</b><small>Signature site</small></span><span class="art-card"><i class="art-dot"></i><b>Booking confirmed</b><small>Call scheduled</small></span>'
-    },
-    {
-      service: 'Events and programmes · Posters',
-      title: 'And off the screen too',
-      sub: 'Online VBS, tournaments and summer classes — posters, registration and smooth event delivery.',
-      html: '<span class="art-card is-mist"><i class="art-dot"></i><b>Live Programmes</b><small>Registration open</small></span><span class="art-pill">VBS</span><span class="art-pill">Tournaments</span><span class="art-pill">Classes</span>'
-    },
-    {
-      service: 'Web design tiers · 1 to 3 pages',
-      title: 'Pick how deep we go',
-      sub: 'Fast, fixed written quotes across three tiers — delivered in days, not months.',
-      html: '<span class="art-card"><b>Essential</b><small>₹6,499 · 1 day</small></span><span class="art-card is-mist"><b>Premium</b><small>₹14,999 · 3 days</small></span><span class="art-card" style="border-color:rgba(232,64,127,0.55)"><b>Signature</b><small>₹59,999 · 7 days</small></span>'
-    },
-    {
-      service: 'Capability showcase · Private walkthroughs',
-      title: 'Things we have made',
-      sub: 'Real work across commerce, studios, community events and custom web apps — shared privately on request.',
-      html: '<span class="art-pill">Online stores</span><span class="art-pill">Studios</span><span class="art-pill">Community</span><span class="art-pill">Web apps</span>'
-    },
-    {
-      service: 'Process · Care plans',
-      title: 'Five steps. No surprises',
-      sub: 'Every stop ends with something real you can see and sign off before we move forward.',
-      html: '<span class="art-pill">Discover</span><span class="art-pill">Design</span><span class="art-pill">Build</span><span class="art-pill">Launch</span><span class="art-pill is-accent">Care</span>'
-    },
-    {
-      service: 'Studio story · Our name',
-      title: 'Ann + endeavour',
-      sub: 'For Annie and stephANIE — paired with relentless effort in the craft, creative enough to stand out.',
-      html: '<span class="art-pill is-accent">Annie + stephANIE</span><span class="art-pill">Relentless craft</span>'
-    }
+    { start: 0.07, end: 0.16, ch: 'a', service: 'Discovery · Brief · Market trend review', title: 'You bring the idea', sub: 'Every project starts as one clear dot — then we map structure before styling a pixel.' },
+    { start: 0.16, end: 0.25, ch: 'n', service: 'Brand and graphic design · Websites', title: 'We give it a look people remember', sub: 'Disciplined colour, crisp Sora & Inter type, and unmistakable craft.' },
+    { start: 0.25, end: 0.34, ch: 'n', service: 'Websites · Online stores · Apps · Exams', title: 'Then we make it work', sub: 'Built for real phones — storefronts, portals, timed exams and fast custom apps.' },
+    { start: 0.34, end: 0.43, ch: 'd', service: 'Automation and integrations', title: 'And wire it into your business', sub: 'WhatsApp, payments, courier, email and sheets wired once into one flow.' },
+    { start: 0.43, end: 0.51, ch: 'e', service: 'Launch · Growth and SEO · Content', title: 'Live. And it shows', sub: 'Domain switched over, analytics active, first real orders and enquiries landing.' },
+    { start: 0.51, end: 0.59, ch: 'a', service: 'Events and programmes · Posters', title: 'And off the screen too', sub: 'Online VBS, tournaments and summer classes — posters, sign-ups and coordination.' },
+    { start: 0.59, end: 0.67, ch: 'v', service: 'Web design tiers · 1 to 3 pages', title: 'Pick how deep we go', sub: 'Essential from ₹6,499 (1 day) · Premium from ₹14,999 (3 days) · Signature from ₹59,999 (7 days).' },
+    { start: 0.67, end: 0.74, ch: 'o', service: 'Capability showcase · Private walkthroughs', title: 'Things we have made', sub: 'Online stores, studios, community events and custom web apps — shared on request.' },
+    { start: 0.74, end: 0.80, ch: 'u', service: 'Process · Care plans', title: 'Five steps. No surprises', sub: 'Every stop ends with something real you can see and sign off.' },
+    { start: 0.80, end: 0.86, ch: 'r', service: 'Studio story · Our name', title: 'Ann + endeavour', sub: 'For Annie and stephANIE — paired with relentless effort, creative enough to stand out.' }
   ];
 
   var siteNav = document.getElementById('siteNav');
   var progressFill = document.getElementById('topProgressFill');
   var storySection = document.getElementById('story');
-  var draftGrid = document.getElementById('draftGrid');
-  var camGroup = document.getElementById('camGroup');
-  var worldSvg = document.getElementById('worldSvg');
-  var trailPath = document.getElementById('trailPath');
-  var trailGlow = document.getElementById('trailGlow');
-  var stationDotsEl = document.getElementById('stationDots');
-  var finalDotCircle = document.getElementById('finalDotCircle');
-  var heroDotGroup = document.getElementById('heroDotGroup');
+  var wallCanvas = document.getElementById('wallCanvas');
+  var wallPoster = document.getElementById('wallPoster');
+  var ctx = wallCanvas ? wallCanvas.getContext('2d', { alpha: false }) : null;
 
   var openingLayer = document.getElementById('openingLayer');
-  var openingLetters = document.getElementById('openingLetters');
-  var openingDot = document.getElementById('openingDot');
-  var openingCopy = document.getElementById('openingCopy');
   var scrollCue = document.getElementById('scrollCue');
-
   var hudStory = document.getElementById('hudStory');
   var hudCount = document.getElementById('hudCount');
   var hudService = document.getElementById('hudService');
   var hudTitle = document.getElementById('hudTitle');
   var hudSub = document.getElementById('hudSub');
-  var hudArtifact = document.getElementById('hudArtifact');
-
-  var revealCaption = document.getElementById('revealCaption');
   var revealWmWrap = document.getElementById('revealWmWrap');
   var storyBottomBar = document.getElementById('storyBottomBar');
   var letterDotsEl = document.getElementById('letterDots');
@@ -278,26 +215,135 @@
     processCurve.style.strokeDashoffset = String(processLen);
   }
 
-  function initSplineWorld(data) {
-    trailPath.setAttribute('d', data.d);
-    trailGlow.setAttribute('d', data.d);
-    finalDotCircle.setAttribute('cx', String(data.dot_end.x));
-    finalDotCircle.setAttribute('cy', String(data.dot_end.y));
+  function initWallFilm() {
+    var TOTAL = 130;
+    var imgs = new Array(TOTAL);
+    var loaded = new Array(TOTAL);
+    var drawnIdx = -1;
+    var smoothP = 0;
+    var targetP = 0;
+    var activeBeat = -1;
 
-    var totalLen = trailPath.getTotalLength();
-    trailPath.style.strokeDasharray = String(totalLen);
-    trailGlow.style.strokeDasharray = String(totalLen);
+    function frameUrl(i) {
+      var n = String(i + 1);
+      while (n.length < 3) n = '0' + n;
+      return 'media/wall/f' + n + '.webp';
+    }
 
-    // Subtle luminous station dot anchors (white center inside glowing magenta — zero dark punch holes!)
-    stationDotsEl.innerHTML = data.stations.map(function (st, i) {
-      return '<circle class="st-ring" data-i="' + i + '" cx="' + st.x + '" cy="' + st.y + '" r="6" fill="#FFFFFF" stroke="#E8407F" stroke-width="3" opacity="0"/>';
-    }).join('');
-    var stRings = Array.prototype.slice.call(stationDotsEl.querySelectorAll('.st-ring'));
+    function resizeCanvas() {
+      if (!wallCanvas || !ctx) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = wallCanvas.clientWidth || window.innerWidth;
+      var h = wallCanvas.clientHeight || window.innerHeight;
+      var tw = Math.round(w * dpr);
+      var th = Math.round(h * dpr);
+      if (wallCanvas.width !== tw || wallCanvas.height !== th) {
+        wallCanvas.width = tw;
+        wallCanvas.height = th;
+        drawnIdx = -1;
+      }
+    }
 
-    // Build bottom letter-progress buttons (`a n n d e a v o u r .`)
-    var letters = data.stations.map(function (s) { return s.ch; }).concat(['.']);
+    function drawFrame(idx) {
+      if (!wallCanvas || !ctx) return;
+      // Find nearest loaded frame so fast flings never flash blank!
+      var use = -1;
+      if (loaded[idx]) {
+        use = idx;
+      } else {
+        for (var dist = 1; dist < TOTAL; dist++) {
+          if (idx - dist >= 0 && loaded[idx - dist]) { use = idx - dist; break; }
+          if (idx + dist < TOTAL && loaded[idx + dist]) { use = idx + dist; break; }
+        }
+      }
+      if (use < 0 || use === drawnIdx) return;
+      var img = imgs[use];
+      if (!img || !img.naturalWidth) return;
+
+      var cw = wallCanvas.width;
+      var ch = wallCanvas.height;
+      var iw = img.naturalWidth;
+      var ih = img.naturalHeight;
+      var isPortrait = ch > cw * 0.92;
+
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, cw, ch);
+
+      var scale, dx, dy;
+      if (isPortrait) {
+        // Phone / portrait: show full uncropped upright display & full `anndeavour.` wall!
+        scale = Math.min(cw / iw, ch / ih);
+        dx = Math.round((cw - iw * scale) * 0.5);
+        dy = Math.round((ch - ih * scale) * 0.52);
+      } else {
+        // Desktop / landscape: keep frame cleanly framed BELOW top HUD copy & ABOVE bottom dot rail
+        // so white HTML headlines NEVER collide with white 3D displays!
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var isOpeningOrReveal = (use <= 6 || use >= TOTAL - 18);
+        if (isOpeningOrReveal) {
+          scale = Math.min(cw / iw, ch / ih);
+          dx = Math.round((cw - iw * scale) * 0.5);
+          dy = Math.round((ch - ih * scale) * (use >= TOTAL - 18 ? 0.40 : 0.46));
+        } else {
+          var topSafe = Math.round(168 * dpr);
+          var botSafe = Math.round(62 * dpr);
+          var availH = Math.max(200, ch - topSafe - botSafe);
+          scale = Math.min(cw / iw, availH / ih);
+          dx = Math.round((cw - iw * scale) * 0.5);
+          dy = Math.round(topSafe + (availH - ih * scale) * 0.5);
+        }
+      }
+      var dw = Math.round(iw * scale);
+      var dh = Math.round(ih * scale);
+      ctx.drawImage(img, dx, dy, dw, dh);
+      drawnIdx = use;
+      if (wallPoster && !wallPoster.classList.contains('is-hidden')) {
+        wallPoster.classList.add('is-hidden');
+      }
+    }
+
+    function loadOne(i) {
+      if (imgs[i]) return;
+      var im = new Image();
+      im.decoding = 'async';
+      im.onload = function () {
+        loaded[i] = true;
+        if (drawnIdx < 0 || Math.abs(i - Math.round(smoothP * (TOTAL - 1))) <= 2) {
+          drawnIdx = -1;
+          drawFrame(Math.round(smoothP * (TOTAL - 1)));
+        }
+      };
+      im.src = frameUrl(i);
+      imgs[i] = im;
+    }
+
+    // Progressive loading: anchors first (f001, f130), coarse every 4th frame, then full 130!
+    if (!prefersReduced) {
+      loadOne(0);
+      loadOne(TOTAL - 1);
+      var queue = [];
+      for (var c = 4; c < TOTAL - 1; c += 4) queue.push(c);
+      for (var r = 1; r < TOTAL - 1; r++) {
+        if (r % 4 !== 0) queue.push(r);
+      }
+      var qIdx = 0;
+      var pump = function () {
+        var batch = qIdx < 32 ? 6 : 4;
+        for (var b = 0; b < batch && qIdx < queue.length; b++) {
+          loadOne(queue[qIdx++]);
+        }
+        if (qIdx < queue.length) window.setTimeout(pump, 90);
+      };
+      window.setTimeout(pump, 40);
+    } else {
+      loadOne(TOTAL - 1);
+      if (wallPoster) wallPoster.src = frameUrl(TOTAL - 1);
+    }
+
+    // Build bottom mystery-dot progress bar (letters bloom cleanly ONLY at finale reveal!)
+    var letters = STORY_BEATS.map(function (b) { return b.ch; }).concat(['.']);
     letterDotsEl.innerHTML = letters.map(function (ch, i) {
-      return '<button type="button" class="ld-btn" data-jump-idx="' + i + '" aria-label="Jump to section ' + (i + 1) + '">' + ch + '</button>';
+      return '<button type="button" class="ld-btn" data-jump-idx="' + i + '" aria-label="Jump to chapter ' + (i + 1) + '">' + ch + '</button>';
     }).join('');
     var ldBtns = Array.prototype.slice.call(letterDotsEl.querySelectorAll('.ld-btn'));
 
@@ -307,145 +353,78 @@
     }
     ldBtns.forEach(function (btn, i) {
       btn.addEventListener('click', function () {
-        if (i >= data.stations.length) { jumpToP(0.89); return; }
-        jumpToP(0.08 + data.stations[i].u * 0.72);
+        if (i >= STORY_BEATS.length) { jumpToP(0.96); return; }
+        var b = STORY_BEATS[i];
+        jumpToP((b.start + b.end) * 0.5);
       });
     });
     if (jumpRevealBtn) {
-      jumpRevealBtn.addEventListener('click', function () { jumpToP(0.895); });
+      jumpRevealBtn.addEventListener('click', function () {
+        if (storyBottomBar.classList.contains('is-revealed')) {
+          var wd = document.getElementById('web-design');
+          if (wd) wd.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          jumpToP(0.96);
+        }
+      });
     }
-
-    if (prefersReduced) {
-      // Static complete wordmark reveal!
-      trailPath.style.strokeDashoffset = '0';
-      trailGlow.style.strokeDashoffset = '0';
-      finalDotCircle.setAttribute('opacity', '1');
-      heroDotGroup.setAttribute('opacity', '0');
-      var fitScale = Math.min(1320 / data.svg_w, 360 / data.svg_h);
-      var fx = 720 - (data.svg_w * 0.5) * fitScale;
-      var fy = 450 - (data.svg_h * 0.5) * fitScale;
-      camGroup.setAttribute('transform', 'translate(' + fx.toFixed(1) + ',' + fy.toFixed(1) + ') scale(' + fitScale.toFixed(4) + ')');
-      return;
-    }
-
-    var smoothP = 0;
-    var targetP = 0;
-    var activeBeat = -1;
 
     function setBeat(idx) {
       if (idx === activeBeat || idx < 0 || idx >= STORY_BEATS.length) return;
       activeBeat = idx;
       var b = STORY_BEATS[idx];
-      hudCount.textContent = (idx + 1 < 10 ? '0' : '') + (idx + 1) + ' / 11';
+      hudCount.textContent = (idx + 1 < 10 ? '0' : '') + (idx + 1) + ' / 10';
       hudService.textContent = b.service;
       hudTitle.innerHTML = b.title + '<span class="dot-round" aria-hidden="true"></span>';
       hudSub.textContent = b.sub;
-      hudArtifact.innerHTML = b.html;
     }
 
     function updateWorld(p) {
-      var isMobile = window.innerWidth <= 760;
+      // 1) Scrub exact rendered 3D frame smoothly
+      var frameIdx = Math.round(clamp(p, 0, 1) * (TOTAL - 1));
+      drawFrame(frameIdx);
 
-      // 1) Opening wordmark fade (0.00 -> 0.065)
-      var openOut = smooth((p - 0.006) / 0.048);
-      openingLetters.style.opacity = (1 - openOut).toFixed(3);
-      openingLetters.style.transform = 'translate3d(0,' + (-openOut * 18).toFixed(1) + 'px,0) scale(' + (1 - openOut * 0.04).toFixed(4) + ')';
-      openingCopy.style.opacity = (1 - smooth((p - 0.003) / 0.036)).toFixed(3);
+      // 2) Opening hero controls fade cleanly as scroll begins (0.00 -> 0.06)
+      var openOp = 1 - smooth((p - 0.012) / 0.045);
+      openingLayer.style.opacity = openOp.toFixed(3);
+      openingLayer.style.pointerEvents = openOp > 0.35 ? 'auto' : 'none';
       scrollCue.style.opacity = (1 - smooth(p / 0.025)).toFixed(3);
-      openingDot.style.opacity = p <= 0.035 ? '1' : '0';
-      openingLayer.style.opacity = (1 - smooth((p - 0.035) / 0.032)).toFixed(3);
-      openingLayer.style.pointerEvents = p < 0.04 ? 'auto' : 'none';
 
-      // 2) Path drawing progress (0.06 -> 0.80 writes entire cursive `anndeavour`!)
-      var writeU = clamp((p - 0.06) / 0.74, 0, 1);
-      var drawLen = totalLen * writeU;
-      trailPath.style.strokeDashoffset = (totalLen - drawLen).toFixed(2);
-      trailGlow.style.strokeDashoffset = (totalLen - drawLen).toFixed(2);
-
-      var pt = trailPath.getPointAtLength(drawLen);
-      var dotX = pt.x;
-      var dotY = pt.y;
-
-      // Between write finish (0.80) and reveal hold (0.85), dot hops gracefully to final period spot!
-      var endHop = smooth((p - 0.79) / 0.045);
-      if (endHop > 0) {
-        dotX = lerp(pt.x, data.dot_end.x, endHop);
-        dotY = lerp(pt.y, data.dot_end.y, endHop) - Math.sin(endHop * Math.PI) * 18;
+      // 3) Active chapter phrase strictly during chapters 1–10 (0.065 -> 0.855)
+      var activeIdx = 0;
+      for (var i = 0; i < STORY_BEATS.length; i++) {
+        if (p >= STORY_BEATS[i].start) activeIdx = i;
       }
-
-      heroDotGroup.setAttribute('transform', 'translate(' + dotX.toFixed(1) + ',' + dotY.toFixed(1) + ')');
-      heroDotGroup.style.opacity = (smooth((p - 0.038) / 0.025) * (1 - smooth((p - 0.845) / 0.025))).toFixed(3);
-      finalDotCircle.style.opacity = smooth((p - 0.825) / 0.032).toFixed(3);
-
-      // 3) Smooth GPU camera:
-      //    Zoomed tight on the rolling dot during `writeU` (so hidden word stays a surprise!)
-      //    Then pulls smoothly overhead (0.80 -> 0.89) to reveal ALL of `anndeavour.`!
-      var pullT = easeInOutCubic((p - 0.79) / 0.095);
-      var closeZoom = isMobile ? 1.55 : 2.55;
-      var fitZoom = Math.min(1300 / data.svg_w, 420 / data.svg_h) * (isMobile ? 0.94 : 1.0);
-
-      var closeCamX = dotX;
-      var closeCamY = dotY - (isMobile ? 55 : 72); // keep trail gracefully below upper HUD text!
-      var wideCamX = data.svg_w * 0.50;
-      var wideCamY = data.svg_h * 0.49;
-
-      var zoom = lerp(closeZoom, fitZoom, pullT);
-      var cx = lerp(closeCamX, wideCamX, pullT);
-      var cy = lerp(closeCamY, wideCamY, pullT);
-
-      var tx = 720 - cx * zoom;
-      var ty = 450 - cy * zoom;
-      camGroup.setAttribute('transform', 'translate(' + tx.toFixed(2) + ',' + ty.toFixed(2) + ') scale(' + zoom.toFixed(4) + ')');
-
-      // Subtle drafting grid parallax
-      draftGrid.style.transform = 'translate3d(' + (-(cx * 0.09) % 64).toFixed(1) + 'px,' + (-(cy * 0.09) % 64).toFixed(1) + 'px,0)';
-
-      // 4) Find closest active letter station
-      var bestIdx = 0;
-      var bestDist = 999;
-      for (var i = 0; i < data.stations.length; i++) {
-        var d = Math.abs(writeU - data.stations[i].u);
-        if (d < bestDist) { bestDist = d; bestIdx = i; }
-        if (stRings[i]) {
-          var passed = writeU >= data.stations[i].u - 0.015;
-          stRings[i].style.opacity = passed ? (pullT > 0.4 ? (1 - pullT) * 0.5 : '0.85') : '0';
-        }
-      }
-      setBeat(bestIdx);
-
-      // Show contextual story HUD strictly during close-up ride (0.065 -> 0.785)
-      var hudOp = smooth((p - 0.065) / 0.032) * (1 - smooth((p - 0.765) / 0.032));
+      setBeat(activeIdx);
+      var hudOp = smooth((p - 0.068) / 0.028) * (1 - smooth((p - 0.835) / 0.030));
       hudStory.style.opacity = hudOp.toFixed(3);
-      hudStory.style.transform = 'translate3d(0,' + ((1 - hudOp) * 14).toFixed(1) + 'px,0)';
+      hudStory.style.transform = 'translate3d(0,' + ((1 - hudOp) * 12).toFixed(1) + 'px,0)';
 
-      // Bottom progress bar — keeps letters SECRET as clean dots until the grand pullback reveal!
-      var barOp = smooth((p - 0.055) / 0.030) * (1 - smooth((p - 0.92) / 0.035));
+      // 4) Bottom mystery dots -> bloom into `a n n d e a v o u r .` at the pullback finale!
+      var barOp = smooth((p - 0.055) / 0.028) * (1 - smooth((p - 0.99) / 0.01));
       storyBottomBar.style.opacity = barOp.toFixed(3);
       storyBottomBar.style.pointerEvents = barOp > 0.4 ? 'auto' : 'none';
-      storyBottomBar.classList.toggle('is-revealed', p >= 0.845);
+      var isRev = p >= 0.885;
+      storyBottomBar.classList.toggle('is-revealed', isRev);
+      if (jumpRevealBtn) {
+        jumpRevealBtn.textContent = isRev ? 'See pricing ↓' : 'Reveal the word';
+      }
       ldBtns.forEach(function (btn, i) {
-        if (i < data.stations.length) {
-          btn.classList.toggle('is-active', p < 0.80 && i === bestIdx);
-          btn.classList.toggle('is-done', writeU >= data.stations[i].u + 0.03);
+        if (i < STORY_BEATS.length) {
+          btn.classList.toggle('is-active', p < 0.86 && i === activeIdx);
+          btn.classList.toggle('is-done', p >= STORY_BEATS[i].end - 0.02);
         } else {
-          btn.classList.toggle('is-active', p >= 0.80);
+          btn.classList.toggle('is-active', p >= 0.86);
         }
       });
 
-      // 5) GRAND REVEAL (0.86 -> 0.925): cursive `anndeavour.` shines cleanly!
-      var capOp = smooth((p - 0.86) / 0.030) * (1 - smooth((p - 0.922) / 0.024));
-      revealCaption.style.opacity = capOp.toFixed(3);
-      revealCaption.style.transform = 'translate3d(0,' + ((1 - capOp) * 12).toFixed(1) + 'px,0)';
+      // 5) Grand pullback finale caption + CTAs beneath the full `anndeavour.` wall
+      var revOp = smooth((p - 0.90) / 0.045);
+      revealWmWrap.style.opacity = revOp.toFixed(3);
+      revealWmWrap.style.transform = 'translate3d(0,' + ((1 - revOp) * 12).toFixed(1) + 'px,0)';
+      revealWmWrap.style.pointerEvents = revOp > 0.5 ? 'auto' : 'none';
 
-      // 6) HANDWRITTEN -> OFFICIAL BRAND WORDMARK (0.925 -> 1.00)!
-      var morphT = smooth((p - 0.920) / 0.045);
-      worldSvg.style.opacity = (1 - morphT * 0.92).toFixed(3);
-      draftGrid.style.opacity = (0.42 * (1 - morphT * 0.65)).toFixed(3);
-      revealWmWrap.style.opacity = morphT.toFixed(3);
-      revealWmWrap.style.transform = 'scale(' + lerp(0.95, 1.0, morphT).toFixed(4) + ')';
-      revealWmWrap.style.pointerEvents = morphT > 0.5 ? 'auto' : 'none';
-
-      // Nav harmonizes dark/light seamlessly
+      // 6) Nav switches cleanly dark -> light once scrolling into Services
       siteNav.classList.toggle('is-intro', p < 0.04 && window.scrollY < 260);
       var srvTop = document.getElementById('services').getBoundingClientRect().top;
       var cTop = document.getElementById('contact').getBoundingClientRect().top;
@@ -477,10 +456,18 @@
       targetP = clamp(-r.top / span, 0, 1);
     }
 
+    resizeCanvas();
+    if (prefersReduced) {
+      updateGlobal();
+      window.addEventListener('scroll', updateGlobal, { passive: true });
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      return;
+    }
+
     function loop() {
       readTarget();
       var d = targetP - smoothP;
-      smoothP = Math.abs(d) < 0.0002 ? targetP : smoothP + d * 0.16;
+      smoothP = Math.abs(d) < 0.0004 ? targetP : smoothP + d * 0.18;
       updateWorld(smoothP);
       updateGlobal();
       window.requestAnimationFrame(loop);
@@ -489,14 +476,11 @@
     readTarget();
     smoothP = targetP;
     updateWorld(smoothP);
-    window.addEventListener('resize', function () { readTarget(); smoothP = targetP; }, { passive: true });
+    window.addEventListener('resize', function () { resizeCanvas(); readTarget(); smoothP = targetP; drawFrame(Math.round(smoothP * (TOTAL - 1))); }, { passive: true });
     window.requestAnimationFrame(loop);
   }
 
-  fetch('media/spline/anndeavour_spline.json')
-    .then(function (r) { return r.json(); })
-    .then(initSplineWorld)
-    .catch(function (err) { console.error('Spline load failed:', err); });
+  initWallFilm();
 
   /* ------------------------------------------------------------------
      3. Editorial scroll reveals

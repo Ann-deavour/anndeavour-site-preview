@@ -133,11 +133,11 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 /* ====================================================================
-   CONTINUOUS SINGLE-WORLD CAMERA RIDE
+   12-CHAPTER UPRIGHT 3D SHOWCASE WALL (SCROLL FILM)
    ==================================================================== */
 .story-section {
   position: relative;
-  height: 1120vh;
+  height: 820vh;
   background: var(--void);
 }
 
@@ -145,163 +145,236 @@ button, input, select, textarea { font-family: inherit; }
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 580px;
+  min-height: 540px;
   overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at 50% 58%, #101013 0%, #050507 62%, #000000 100%);
+  background: var(--void);
 }
 
-/* Subtle architectural drafting grid moving slightly with parallax */
-.draft-grid {
-  position: absolute;
-  inset: -120px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.42;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-  will-change: transform, opacity;
-  mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.95) 0%, transparent 74%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.95) 0%, transparent 74%);
-}
-
-.world-svg {
+.wall-canvas,
+.wall-poster {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.wall-canvas { z-index: 2; }
+.wall-poster {
+  z-index: 1;
+  object-fit: cover;
+  object-position: center center;
+  transition: opacity 280ms var(--ease);
+}
+.wall-poster.is-hidden { opacity: 0; }
+
+/* Ultra-subtle edge vignette melts 16:9 edge into pure #000 void & boosts HUD readability */
+.wall-vignette {
+  position: absolute;
+  inset: 0;
   z-index: 3;
-  overflow: visible;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 16%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0) 16%);
+}
+
+/* Opening overlay framed cleanly beneath the 3D extruded `anndeavour.` wordmark */
+.opening-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 24px 24px clamp(68px, 11vh, 112px);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.opening-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  pointer-events: auto;
+}
+.opening-lede {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.9vw, 23px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--silver-dark);
+}
+.opening-lede em { font-style: normal; color: var(--white); }
+.opening-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+.scroll-cue {
+  position: absolute;
+  bottom: clamp(16px, 2.8vh, 26px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--silver-dark);
   pointer-events: none;
   will-change: opacity;
 }
-#camGroup { transform-origin: 0 0; will-change: transform; }
-#trailPath, #trailGlow { will-change: stroke-dashoffset; }
-#heroDotGroup { will-change: transform; }
-
-/* Opening wordmark layer */
-.opening-layer {
-  position: absolute; inset: 0; z-index: 12;
-  display: grid; place-items: center; padding: 24px;
-  will-change: opacity;
+.scroll-cue-line {
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(to bottom, var(--mag-dark), transparent);
+  animation: cuePulse 2.2s var(--ease) infinite;
 }
-.opening-inner { width: min(860px, 100%); text-align: center; display: flex; flex-direction: column; align-items: center; }
-.opening-wm { width: min(680px, 90vw); height: auto; color: var(--white); overflow: visible; }
-#openingLetters { transform-origin: center center; will-change: transform, opacity; }
-#openingDot { will-change: opacity; }
-
-.opening-copy { margin-top: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; align-items: center; gap: 18px; will-change: transform, opacity; }
-.opening-lede { font-family: var(--font-display); font-size: clamp(18px, 2vw, 24px); font-weight: 500; letter-spacing: -0.025em; color: var(--silver-dark); }
-.opening-lede em { font-style: normal; color: var(--white); }
-.opening-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.opening-hint { font-size: 13px; color: var(--silver-dark); }
-
-.scroll-cue {
-  position: absolute; bottom: clamp(24px, 4vh, 40px); left: 50%; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
-  font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--silver-dark); pointer-events: none; will-change: opacity;
-}
-.scroll-cue-line { width: 1px; height: 32px; background: linear-gradient(to bottom, var(--mag-dark), transparent); animation: cuePulse 2.2s var(--ease) infinite; }
 @keyframes cuePulse {
   0%, 100% { opacity: 0.35; transform: scaleY(0.8); transform-origin: top; }
   50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
 }
 
-/* Contextual HUD floating cleanly in upper canvas space while camera rides trail below */
+/* Crisp floating Sora short phrase sitting ABOVE the upright 3D displays (never blocking them!) */
 .hud-story {
   position: absolute;
-  top: clamp(78px, 11vh, 112px);
+  top: clamp(68px, 9.5vh, 96px);
   left: max(5vw, 24px);
   right: max(5vw, 24px);
-  max-width: 720px;
   z-index: 9;
   pointer-events: none;
   opacity: 0;
   will-change: opacity, transform;
+  max-width: 780px;
 }
-.hud-meta { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 500; color: var(--silver-dark); margin-bottom: 10px; }
+.hud-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--silver-dark);
+  margin-bottom: 8px;
+}
 .hud-count { font-variant-numeric: tabular-nums; color: var(--mag-dark); font-weight: 600; }
 .hud-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--silver); }
-.hud-story h2 { font-size: clamp(28px, 3.8vw, 52px); letter-spacing: -0.04em; color: var(--white); line-height: 1.05; }
-.hud-story > p { margin-top: 12px; font-size: clamp(15px, 1.3vw, 17.5px); color: var(--silver-dark); max-width: 44ch; line-height: 1.5; }
-
-.hud-artifact { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.art-pill {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 7px 13px; border-radius: 99px;
-  background: rgba(18, 18, 21, 0.86); border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 12.5px; font-weight: 500; color: var(--ink-light);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+.hud-story h2 {
+  font-size: clamp(26px, 3.2vw, 44px);
+  letter-spacing: -0.035em;
+  color: var(--white);
+  line-height: 1.06;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.72);
 }
-.art-pill.is-accent { border-color: rgba(232, 64, 127, 0.55); color: var(--white); }
-.art-swatch { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
-.art-card {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 9px 14px; border-radius: 12px;
-  background: rgba(18, 18, 21, 0.90); border: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 12.5px; color: var(--ink-light);
+.hud-story > p {
+  margin-top: 8px;
+  font-size: clamp(14px, 1.15vw, 16px);
+  color: var(--silver-dark);
+  max-width: 48ch;
+  line-height: 1.45;
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.75);
 }
-.art-card b { font-weight: 600; color: var(--white); font-variant-numeric: tabular-nums; }
-.art-card small { color: var(--silver-dark); margin-left: 6px; }
-.art-card.is-mist { background: var(--mist); color: var(--onyx); border-color: var(--line-light); }
-.art-card.is-mist b { color: var(--onyx); }
-.art-card.is-mist small { color: var(--silver); }
-.art-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mag-dark); flex: 0 0 auto; }
 
-/* GRAND REVEAL + HANDWRITTEN -> OFFICIAL WORDMARK TRANSITION */
+/* GRAND PULLBACK REVEAL — clean bottom caption beneath full 10-chapter `anndeavour.` wall */
 .reveal-overlay {
-  position: absolute; inset: 0; z-index: 10;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 24px; text-align: center; pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 24px 24px clamp(74px, 12vh, 118px);
+  text-align: center;
+  pointer-events: none;
+}
+.reveal-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
 }
 .reveal-caption {
-  position: absolute; bottom: clamp(92px, 16vh, 148px);
-  font-family: var(--font-display); font-size: clamp(22px, 2.8vw, 34px); font-weight: 500;
-  letter-spacing: -0.03em; color: var(--white); opacity: 0; will-change: opacity, transform;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--white);
 }
-.reveal-wm-wrap {
-  display: flex; flex-direction: column; align-items: center; gap: 20px;
-  opacity: 0; pointer-events: none; will-change: opacity, transform;
+.reveal-sub {
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.5vw, 19px);
+  color: var(--silver-dark);
+  letter-spacing: -0.02em;
 }
-.reveal-wm { width: min(640px, 88vw); height: auto; color: var(--white); --dot: var(--mag-dark); display: block; }
-.reveal-sub { font-family: var(--font-display); font-size: clamp(17px, 1.8vw, 22px); color: var(--silver-dark); letter-spacing: -0.02em; }
 .reveal-sub strong { color: var(--white); font-weight: 600; }
-.reveal-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.reveal-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
 
 /* Bottom progress bar inside stage */
 .story-bottom-bar {
-  position: absolute; bottom: clamp(18px, 3vh, 28px); left: max(5vw, 24px); right: max(5vw, 24px);
-  z-index: 15; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  opacity: 0; pointer-events: none; transition: opacity 260ms var(--ease);
+  position: absolute;
+  bottom: clamp(16px, 2.8vh, 26px);
+  left: max(5vw, 24px);
+  right: max(5vw, 24px);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease);
 }
 .letter-dots { display: flex; align-items: center; gap: 6px; }
 .ld-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 24px; height: 24px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(18, 18, 21, 0.72); color: transparent; font-family: var(--font-display);
-  font-size: 11px; font-weight: 600; cursor: pointer; position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(18, 18, 21, 0.72);
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
   transition: transform 200ms var(--ease), background-color 200ms var(--ease), border-color 200ms var(--ease), color 260ms var(--ease);
 }
 .ld-btn::before {
-  content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--silver-dark);
-  position: absolute; transition: opacity 220ms var(--ease), background-color 220ms var(--ease);
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--silver-dark);
+  position: absolute;
+  transition: opacity 220ms var(--ease), background-color 220ms var(--ease);
 }
 .ld-btn.is-active { background: var(--mag-dark); border-color: var(--mag-dark); transform: scale(1.12); }
 .ld-btn.is-active::before { background: var(--white); }
 .ld-btn.is-done { border-color: rgba(232, 64, 127, 0.50); }
 .ld-btn.is-done::before { background: var(--mag-dark); }
-/* Once the word is revealed at the finale, all secret letters bloom into the pills! */
 .story-bottom-bar.is-revealed .ld-btn { color: var(--white); }
 .story-bottom-bar.is-revealed .ld-btn::before { opacity: 0; }
 .skip-reveal-btn {
-  padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(18, 18, 21, 0.76); color: var(--ink-light);
-  font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(18, 18, 21, 0.76);
+  color: var(--ink-light);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -476,22 +549,25 @@ button, input, select, textarea { font-family: inherit; }
 
 @media (max-width: 760px) {
   .nav-links { display: none; }
-  .story-section { height: 960vh; }
-  .hud-story { top: 76px; }
-  .hud-story h2 { font-size: clamp(26px, 7.2vw, 34px); }
+  .story-section { height: 700vh; }
+  .wall-poster { object-fit: contain; }
+  .hud-story { top: 72px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .hud-story h2 { font-size: clamp(24px, 6.8vw, 32px); }
+  .opening-layer { padding-bottom: 96px; }
+  .reveal-overlay { padding-bottom: 128px; }
   .story-bottom-bar { flex-direction: column; align-items: center; gap: 10px; }
   .letter-dots { gap: 4px; }
   .ld-btn { width: 22px; height: 22px; font-size: 10px; }
   .work-reel, .steps-grid, .field-row { grid-template-columns: 1fr; }
-  .reveal-caption { bottom: 132px; font-size: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .story-section { height: auto; }
-  .story-stage { position: relative; height: auto; min-height: 82svh; padding: 120px 24px 80px; }
-  .opening-layer, .hud-story, .story-bottom-bar, .scroll-cue { display: none !important; }
-  .reveal-overlay { position: relative; }
-  .reveal-wm-wrap { opacity: 1 !important; pointer-events: auto !important; }
+  .story-stage { position: relative; height: auto; min-height: 78svh; }
+  .wall-canvas, .opening-layer, .hud-story, .story-bottom-bar, .scroll-cue { display: none !important; }
+  .wall-poster { object-fit: contain; }
+  .reveal-overlay { position: relative; min-height: 78svh; }
+  .reveal-bottom { opacity: 1 !important; pointer-events: auto !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
