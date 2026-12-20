@@ -1,8 +1,10 @@
-/* Anndeavour Studio — Reworked Sculptural 3D WebGL Film
-   "Precision in Motion — One Singular Force"
-   Apple / Nothing / Linear-inspired real-time PBR cinema in Three.js.
-   Zero AI morphs · Zero video compression · 4K Retina sharp · 60-120 fps.
-   Strict brand palette: Onyx #0B0B0C · White #FFFFFF · Mist #F5F5F7 · Silver #636366 · Magenta #D6246E / #E8407F
+/* Anndeavour Studio — "The Thread" (Seamless Continuous Scroll Story)
+   Inspired by tactile single-object storytelling:
+   ONE unbroken glossy magenta silk thread unspools from the logo dot,
+   sketches the blueprint, weaves the layered interface stack (which never disappears),
+   threads through 5 machined service eyelets, ignites with molten light,
+   and finally pulls ALL the way back to reveal the entire world sits inside
+   the round full stop of "anndeavour." — zero cuts, zero swapped props.
 */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -10,63 +12,56 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => { const x = clamp(t, 0, 1); return x * x * (3 - 2 * x); };
-const easeInOut = (t) => { const x = clamp(t, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const easeOutBack = (t) => {
+  const x = clamp(t, 0, 1);
+  const c1 = 1.15;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+};
+const easeInOut = (t) => {
+  const x = clamp(t, 0, 1);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+};
 const seg = (p, a, b) => smooth((p - a) / (b - a));
 
 /* ------------------------------------------------------------------
-   1. Procedural HDR Studio Softbox Environment
-   Gives obsidian, sapphire glass, brushed chrome, and magenta lacquer
-   authentic rectangular keynote softbox highlights.
+   1. Soft Tactile Studio Environment (warm-neutral key + crisp rim)
    ------------------------------------------------------------------ */
 function buildStudioEnv(renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
+  const env = new THREE.Scene();
+  env.background = new THREE.Color('#09090b');
 
-  const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color('#070709');
-
-  const panel = (w, h, color, intensity, pos, look = [0, 0, 0]) => {
+  const panel = (w, h, col, mult, pos) => {
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(w, h),
-      new THREE.MeshBasicMaterial({
-        color: new THREE.Color(color).multiplyScalar(intensity),
-        side: THREE.DoubleSide
-      })
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(mult), side: THREE.DoubleSide })
     );
     m.position.set(pos[0], pos[1], pos[2]);
-    m.lookAt(look[0], look[1], look[2]);
-    envScene.add(m);
+    m.lookAt(0, 0, 0);
+    env.add(m);
   };
 
-  // Razor-sharp overhead keynote strip
-  panel(14, 2.2, '#ffffff', 5.2, [0, 8.8, 1.8]);
-  // Secondary overhead fill strip
-  panel(10, 3.0, '#d8d8e0', 2.4, [0, 7.2, 5.5]);
-  // Left brushed-metal edge kicker
-  panel(1.4, 9.0, '#f5f5f7', 4.0, [-9.2, 3.4, 3.0]);
-  // Right magenta studio rim accent
-  panel(5.0, 5.0, '#e8407f', 3.4, [8.2, 2.4, -4.5]);
-  // Rear cool-silver silhouette bar
-  panel(9.0, 1.2, '#d2d2d7', 3.2, [0, 2.8, -8.5]);
-  // Faint obsidian floor bounce
-  panel(18, 18, '#161114', 0.9, [0, -5, 0]);
+  panel(16, 4, '#ffffff', 4.4, [0, 9.5, 2.5]);     // wide soft overhead key
+  panel(3, 10, '#f5f5f7', 3.0, [-9.0, 4.0, 3.5]);   // crisp left rim strip
+  panel(6, 6, '#e8407f', 2.6, [8.5, 2.5, -4.5]);    // signature magenta bounce
+  panel(10, 2, '#d2d2d7', 2.4, [0, 3.2, -9.0]);     // clean back silhouette
+  panel(20, 20, '#181316', 1.0, [0, -5, 0]);        // velvet floor bounce
 
-  const rt = pmrem.fromScene(envScene, 0.038);
+  const rt = pmrem.fromScene(env, 0.048);
   pmrem.dispose();
   return rt.texture;
 }
 
-/* ------------------------------------------------------------------
-   2. Procedural High-DPI Textures (glow sprites, glowing circuit board, crisp UI plane)
-   ------------------------------------------------------------------ */
 function makeGlowTex(inner, mid, outer) {
   const c = document.createElement('canvas');
   c.width = c.height = 256;
   const g = c.getContext('2d');
   const gr = g.createRadialGradient(128, 128, 2, 128, 128, 124);
   gr.addColorStop(0, inner);
-  gr.addColorStop(0.32, mid);
+  gr.addColorStop(0.34, mid);
   gr.addColorStop(1, outer);
   g.fillStyle = gr;
   g.fillRect(0, 0, 256, 256);
@@ -75,96 +70,69 @@ function makeGlowTex(inner, mid, outer) {
   return t;
 }
 
-function makeCircuitTexture() {
+/* EXACT brand wordmark rendered straight from #wm-letters SVG path (zero font-load mismatch!) */
+function makeRevealWordmarkTexture() {
   const c = document.createElement('canvas');
-  c.width = 512; c.height = 768;
+  c.width = 2048; c.height = 384;
   const g = c.getContext('2d');
-  g.fillStyle = '#0a0a0c';
-  g.fillRect(0, 0, 512, 768);
-
-  // Precision hairline orthogonal traces
-  g.lineWidth = 2.5;
-  const traces = [
-    [[256, 384], [256, 120], [120, 120], [120, 64]],
-    [[256, 384], [256, 140], [392, 140], [392, 76]],
-    [[256, 384], [90, 384], [90, 230]],
-    [[256, 384], [422, 384], [422, 210]],
-    [[256, 384], [256, 610], [120, 610], [120, 700]],
-    [[256, 384], [256, 628], [392, 628], [392, 708]],
-    [[180, 260], [180, 500], [100, 500]],
-    [[332, 260], [332, 510], [412, 510]],
-    [[180, 310], [332, 310]],
-    [[180, 456], [332, 456]]
-  ];
-  traces.forEach((pts, idx) => {
-    g.strokeStyle = idx < 6 ? '#e8407f' : '#3a3a40';
-    g.beginPath();
-    pts.forEach(([x, y], i) => (i === 0 ? g.moveTo(x, y) : g.lineTo(x, y)));
-    g.stroke();
-    // Terminal node pads
-    const end = pts[pts.length - 1];
-    g.fillStyle = idx < 6 ? '#ff7db0' : '#636366';
-    g.beginPath(); g.arc(end[0], end[1], 6, 0, Math.PI * 2); g.fill();
-  });
-
-  // Central precision chip square
-  g.fillStyle = '#141417';
-  g.strokeStyle = '#e8407f';
-  g.lineWidth = 3;
-  g.beginPath(); g.roundRect(196, 324, 120, 120, 18); g.fill(); g.stroke();
-  g.fillStyle = '#e8407f';
-  g.beginPath(); g.arc(256, 384, 22, 0, Math.PI * 2); g.fill();
-
-  // Subtle corner alignment ticks
-  g.strokeStyle = '#52525a';
-  g.lineWidth = 2;
-  [[32, 32, 1, 1], [480, 32, -1, 1], [32, 736, 1, -1], [480, 736, -1, -1]].forEach(([x, y, sx, sy]) => {
-    g.beginPath();
-    g.moveTo(x, y + sy * 22); g.lineTo(x, y); g.lineTo(x + sx * 22, y);
-    g.stroke();
-  });
-
+  g.clearRect(0, 0, c.width, c.height);
+  const pathEl = document.getElementById('wm-letters');
+  if (pathEl && pathEl.getAttribute('d')) {
+    g.save();
+    // Exact #wm transform scaled cleanly into the 2048x384 canvas (letter span ~0..1147)
+    const s = 1.66;
+    g.translate(92, 312);
+    g.scale(s, s);
+    g.fillStyle = '#f5f5f7';
+    g.fill(new Path2D(pathEl.getAttribute('d')));
+    g.restore();
+  } else {
+    g.fillStyle = '#f5f5f7';
+    g.font = '600 228px Sora, Inter, system-ui, sans-serif';
+    g.textBaseline = 'middle';
+    g.textAlign = 'right';
+    g.fillText('anndeavour', 1960, 192);
+  }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
+  t.anisotropy = 8;
   return t;
 }
 
-function makeInterfacePlaneTexture() {
+/* Crisp abstract UI bar texture for the physical glazed card slab */
+function makeTileTexture(kind) {
   const c = document.createElement('canvas');
-  c.width = 512; c.height = 768;
+  c.width = 512; c.height = 256;
   const g = c.getContext('2d');
-  g.clearRect(0, 0, 512, 768);
-
-  // Subtle glass card outline
-  g.strokeStyle = 'rgba(255,255,255,0.22)';
-  g.lineWidth = 2;
-  g.beginPath(); g.roundRect(24, 24, 464, 720, 32); g.stroke();
-
-  // Minimalist typographic rhythm blocks (abstract, ultra-sharp)
-  g.fillStyle = 'rgba(255,255,255,0.92)';
-  g.beginPath(); g.roundRect(64, 92, 232, 24, 8); g.fill();
-  g.beginPath(); g.roundRect(64, 130, 168, 24, 8); g.fill();
-  g.fillStyle = 'rgba(232,64,127,0.95)';
-  g.beginPath(); g.arc(250, 142, 10, 0, Math.PI * 2); g.fill();
-
-  g.fillStyle = 'rgba(255,255,255,0.16)';
-  g.beginPath(); g.roundRect(64, 198, 384, 196, 20); g.fill();
-
-  // Crisp magenta hairline accent inside card
-  g.fillStyle = 'rgba(232,64,127,0.88)';
-  g.beginPath(); g.roundRect(64, 424, 132, 38, 19); g.fill();
-
-  // Clean grid bars
-  g.fillStyle = 'rgba(255,255,255,0.12)';
-  g.beginPath(); g.roundRect(64, 500, 182, 140, 18); g.fill();
-  g.beginPath(); g.roundRect(266, 500, 182, 140, 18); g.fill();
-
-  g.fillStyle = 'rgba(255,255,255,0.30)';
-  g.beginPath(); g.roundRect(64, 672, 260, 12, 6); g.fill();
-  g.fillStyle = 'rgba(255,255,255,0.15)';
-  g.beginPath(); g.roundRect(64, 696, 180, 10, 5); g.fill();
-
+  g.fillStyle = kind === 'dark' ? '#141417' : '#ffffff';
+  g.fillRect(0, 0, 512, 256);
+  if (kind === 'hero') {
+    g.fillStyle = '#0b0b0c';
+    g.beginPath(); g.roundRect(28, 36, 240, 28, 8); g.fill();
+    g.fillStyle = '#636366';
+    g.beginPath(); g.roundRect(28, 82, 310, 14, 7); g.fill();
+    g.beginPath(); g.roundRect(28, 108, 220, 14, 7); g.fill();
+    g.fillStyle = '#d6246e';
+    g.beginPath(); g.roundRect(28, 152, 148, 44, 22); g.fill();
+    g.fillStyle = '#e5e5ea';
+    g.beginPath(); g.roundRect(356, 36, 128, 184, 16); g.fill();
+  } else if (kind === 'header') {
+    g.fillStyle = '#0b0b0c';
+    g.beginPath(); g.roundRect(28, 106, 118, 24, 8); g.fill();
+    g.fillStyle = '#d6246e';
+    g.beginPath(); g.arc(162, 118, 9, 0, Math.PI * 2); g.fill();
+    for (let i = 0; i < 3; i++) {
+      g.fillStyle = '#d2d2d7';
+      g.beginPath(); g.roundRect(326 + i * 58, 111, 40, 14, 7); g.fill();
+    }
+  } else {
+    g.fillStyle = kind === 'dark' ? '#2c2c30' : '#e5e5ea';
+    g.beginPath(); g.roundRect(28, 32, 456, 108, 14); g.fill();
+    g.fillStyle = kind === 'dark' ? '#f5f5f7' : '#0b0b0c';
+    g.beginPath(); g.roundRect(28, 166, 210, 18, 6); g.fill();
+    g.fillStyle = '#636366';
+    g.beginPath(); g.roundRect(28, 198, 140, 12, 6); g.fill();
+  }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
@@ -172,405 +140,285 @@ function makeInterfacePlaneTexture() {
 }
 
 /* ------------------------------------------------------------------
-   3. Volumetric Fresnel Cathedral Light Beam (Custom GLSL)
-   ------------------------------------------------------------------ */
-function makeCathedralBeam() {
-  const geo = new THREE.CylinderGeometry(0.28, 3.3, 8.6, 72, 1, true);
-  const mat = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-    blending: THREE.AdditiveBlending,
-    uniforms: {
-      uOpacity: { value: 0 },
-      uTime: { value: 0 },
-      uCore: { value: new THREE.Color('#f5f5f7') },
-      uMag: { value: new THREE.Color('#e8407f') }
-    },
-    vertexShader: `
-      varying vec2 vUv;
-      varying vec3 vN;
-      varying vec3 vV;
-      void main() {
-        vUv = uv;
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        vV = -mv.xyz;
-        vN = normalize(normalMatrix * normal);
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: `
-      uniform float uOpacity;
-      uniform float uTime;
-      uniform vec3 uCore;
-      uniform vec3 uMag;
-      varying vec2 vUv;
-      varying vec3 vN;
-      varying vec3 vV;
-      void main() {
-        float fres = pow(abs(dot(normalize(vN), normalize(vV))), 1.75);
-        float vertical = smoothstep(0.0, 0.30, vUv.y) * smoothstep(1.0, 0.56, vUv.y);
-        float shimmer = 0.92 + 0.08 * sin(vUv.x * 18.0 + uTime * 0.4);
-        float alpha = (vertical * 0.28 + smoothstep(0.7, 1.0, vUv.y) * 0.16) * fres * shimmer * uOpacity;
-        vec3 col = mix(uMag, uCore, smoothstep(0.10, 0.78, vUv.y));
-        gl_FragColor = vec4(col, alpha);
-      }
-    `
-  });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.set(0, 4.15, 0);
-  return { mesh, mat };
-}
-
-/* ------------------------------------------------------------------
-   4. Build the Reworked Sculptural Scene
+   2. Main Seamless Story Engine
    ------------------------------------------------------------------ */
 export function initAnndeavour3D(canvas, refs) {
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: false,
-      powerPreference: 'high-performance'
-    });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   } catch (err) {
     return null;
   }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.22;
+  renderer.toneMappingExposure = 1.16;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#070709');
-  scene.fog = new THREE.FogExp2('#070709', 0.072);
+  scene.background = new THREE.Color('#09090b');
+  scene.fog = new THREE.FogExp2('#09090b', 0.028);
   scene.environment = buildStudioEnv(renderer);
 
-  const camera = new THREE.PerspectiveCamera(35, 16 / 9, 0.1, 80);
-  camera.position.set(0, 1.5, 7.6);
+  const camera = new THREE.PerspectiveCamera(36, 16 / 9, 0.1, 120);
+  camera.position.set(0, 3.2, 6.2);
 
-  /* --- Studio Lighting Rig (tight keynote pool, seamless dark edge falloff) --- */
-  scene.add(new THREE.HemisphereLight('#b8b8c2', '#0a0709', 0.22));
+  /* --- Studio Lighting (warm-clean overhead key + soft shadows) --- */
+  scene.add(new THREE.HemisphereLight('#d2d2d7', '#0e0a0c', 0.30));
 
-  const keyLight = new THREE.SpotLight('#ffffff', 24, 24, Math.PI * 0.23, 0.90, 1.7);
-  keyLight.position.set(0.7, 8.6, 3.6);
+  const keyLight = new THREE.SpotLight('#ffffff', 28, 36, Math.PI * 0.28, 0.85, 1.5);
+  keyLight.position.set(1.5, 11.5, 5.2);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
   keyLight.shadow.radius = 4;
   keyLight.shadow.bias = -0.0004;
   scene.add(keyLight);
 
-  const magKicker = new THREE.PointLight('#e8407f', 18, 12, 1.8);
-  magKicker.position.set(4.0, 2.4, -2.4);
-  scene.add(magKicker);
+  const rimLeft = new THREE.DirectionalLight('#e5e5ea', 1.2);
+  rimLeft.position.set(-7, 4.5, -4);
+  scene.add(rimLeft);
 
-  const silverRim = new THREE.DirectionalLight('#d8d8e2', 1.65);
-  silverRim.position.set(-5.5, 3.2, -3.5);
-  scene.add(silverRim);
+  const magGlowLight = new THREE.PointLight('#e8407f', 12, 16, 1.6);
+  magGlowLight.position.set(0.4, 2.2, 0.8);
+  scene.add(magGlowLight);
 
-  /* --- Seamless Infinite Obsidian Floor (zero visible horizon edge) --- */
-  const floorMat = new THREE.MeshStandardMaterial({
-    color: '#060608',
-    roughness: 0.62,
-    metalness: 0.08
+  /* --- Seamless Matte-Obsidian Drafting Table (zero horizon cut) --- */
+  const tableMat = new THREE.MeshStandardMaterial({ color: '#0a0a0c', roughness: 0.64, metalness: 0.08 });
+  const table = new THREE.Mesh(new THREE.CircleGeometry(70, 72), tableMat);
+  table.rotation.x = -Math.PI / 2;
+  table.receiveShadow = true;
+  scene.add(table);
+
+  // Subtle magenta glow pool anchored below the active work area
+  const poolMat = new THREE.MeshBasicMaterial({
+    map: makeGlowTex('rgba(232,64,127,0.75)', 'rgba(214,36,110,0.22)', 'rgba(214,36,110,0)'),
+    transparent: true, opacity: 0.20, depthWrite: false, blending: THREE.AdditiveBlending
   });
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(64, 72), floorMat);
-  floor.rotation.x = -Math.PI / 2;
-  floor.receiveShadow = true;
-  scene.add(floor);
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), poolMat);
+  pool.rotation.x = -Math.PI / 2;
+  pool.position.y = 0.004;
+  scene.add(pool);
 
-  const floorGlowMat = new THREE.MeshBasicMaterial({
-    map: makeGlowTex('rgba(232,64,127,0.82)', 'rgba(214,36,110,0.28)', 'rgba(214,36,110,0)'),
-    transparent: true,
-    opacity: 0.16,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  });
-  const floorGlow = new THREE.Mesh(new THREE.PlaneGeometry(8.5, 8.5), floorGlowMat);
-  floorGlow.rotation.x = -Math.PI / 2;
-  floorGlow.position.y = 0.008;
-  scene.add(floorGlow);
+  /* --- World Container (scales smoothly inside the giant reveal dot at end!) --- */
+  const world = new THREE.Group();
+  scene.add(world);
 
-  const shadowMat = new THREE.MeshBasicMaterial({
-    map: makeGlowTex('rgba(0,0,0,0.92)', 'rgba(0,0,0,0.38)', 'rgba(0,0,0,0)'),
-    transparent: true,
-    opacity: 0.8,
-    depthWrite: false
-  });
-  const sphereShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), shadowMat);
-  sphereShadow.rotation.x = -Math.PI / 2;
-  sphereShadow.position.y = 0.005;
-  scene.add(sphereShadow);
+  /* ==================================================================
+     A. THE ONE CONTINUOUS UNBROKEN MAGENTA SILK THREAD
+     Path runs seamlessly:
+       0.00..0.28 : Unspools in a graceful sweeping S-curve from left -> drafting center
+       0.28..0.52 : Loops snugly around the rectangular stacked interface foundation
+       0.52..0.82 : Branches rightward threading sequentially through 5 machined eyelets
+       0.82..1.00 : Curles gently into a perfect circular seal embracing the whole world
+     ================================================================== */
+  const threadControlPts = [
+    // Opening unspool stroke (x: -3.6 -> -1.35)
+    new THREE.Vector3(-3.6, 0.04, 1.25),
+    new THREE.Vector3(-2.5, 0.04, 0.25),
+    new THREE.Vector3(-1.7, 0.04, -0.50),
+    new THREE.Vector3(-1.42, 0.04, 0.10),
+    // Loom perimeter cleanly hugging the OUTER bevel of the layered interface mat
+    new THREE.Vector3(-1.42, 0.04, 1.46),
+    new THREE.Vector3(1.42, 0.04, 1.46),
+    new THREE.Vector3(1.42, 0.04, -1.46),
+    new THREE.Vector3(-1.42, 0.04, -1.46),
+    // Exits smoothly along the RIGHT outer edge (never pierces the hero slab!)
+    new THREE.Vector3(1.48, 0.12, -1.10),
+    new THREE.Vector3(1.62, 0.28, -0.15),
+    new THREE.Vector3(2.35, 0.46, -0.68),  // Eyelet 1: WhatsApp
+    new THREE.Vector3(3.15, 0.56, 0.52),   // Eyelet 2: Payments
+    new THREE.Vector3(3.95, 0.48, -0.45),  // Eyelet 3: Courier
+    new THREE.Vector3(4.75, 0.62, 0.38),   // Eyelet 4: Email
+    new THREE.Vector3(5.55, 0.50, -0.18),  // Eyelet 5: Sheets
+    // Sweeps back around in one smooth arc to embrace the composition inside the giant dot
+    new THREE.Vector3(5.9, 0.24, -1.65),
+    new THREE.Vector3(4.0, 0.14, -2.95),
+    new THREE.Vector3(1.2, 0.12, -3.15)
+  ];
 
-  /* --- Hero Glossy Magenta Liquid-Glass Core Sphere --- */
-  const coreGroup = new THREE.Group();
-  scene.add(coreGroup);
-
-  const coreMat = new THREE.MeshPhysicalMaterial({
+  const masterCurve = new THREE.CatmullRomCurve3(threadControlPts, false, 'catmullrom', 0.45);
+  const THREAD_SEGS = 420;
+  const threadGeo = new THREE.TubeGeometry(masterCurve, THREAD_SEGS, 0.036, 14, false);
+  const totalIdx = threadGeo.index ? threadGeo.index.count : threadGeo.attributes.position.count;
+  const threadMat = new THREE.MeshPhysicalMaterial({
     color: '#d6246e',
-    roughness: 0.05,
-    metalness: 0.16,
+    roughness: 0.14,
+    metalness: 0.18,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.06,
+    emissive: '#5a0729',
+    emissiveIntensity: 0.45
+  });
+  const threadMesh = new THREE.Mesh(threadGeo, threadMat);
+  threadMesh.castShadow = true;
+  world.add(threadMesh);
+
+  /* Travelling Hero Glossy Sphere (literally the pen/spool tip drawing the thread!) */
+  const ballMat = new THREE.MeshPhysicalMaterial({
+    color: '#d6246e',
+    roughness: 0.06,
+    metalness: 0.14,
     clearcoat: 1.0,
     clearcoatRoughness: 0.02,
-    sheen: 0.45,
+    sheen: 0.4,
     sheenColor: new THREE.Color('#ff8bbd'),
     emissive: '#4d0622',
-    emissiveIntensity: 0.55
+    emissiveIntensity: 0.48
   });
-  const coreMesh = new THREE.Mesh(new THREE.SphereGeometry(0.36, 72, 72), coreMat);
-  coreMesh.castShadow = true;
-  coreGroup.add(coreMesh);
+  const heroBall = new THREE.Mesh(new THREE.SphereGeometry(0.26, 64, 64), ballMat);
+  heroBall.castShadow = true;
+  world.add(heroBall);
 
-  // Subtle volumetric halo sprite behind the magenta core
-  const haloMat = new THREE.SpriteMaterial({
-    map: makeGlowTex('rgba(255,140,185,0.65)', 'rgba(232,64,127,0.22)', 'rgba(232,64,127,0)'),
-    transparent: true,
-    opacity: 0.48,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
+  /* Luminous travelling liquid pulse riding continuously down the finished thread */
+  const pulseMat = new THREE.MeshBasicMaterial({ color: '#ffb8d6', transparent: true, opacity: 0 });
+  const pulseBead = new THREE.Mesh(new THREE.SphereGeometry(0.068, 16, 16), pulseMat);
+  world.add(pulseBead);
+
+  /* ==================================================================
+     B. TACTILE LAYERED ARCHITECTURE (Pastry-Layers style! Nothing vanishes)
+     Each physical slab glides & settles right on top of the woven loom!
+     ================================================================== */
+  const stackGroup = new THREE.Group();
+  world.add(stackGroup);
+
+  const layerSpecs = [
+    // Layer 0: Matte-onyx precision base foundation
+    { w: 2.52, h: 0.10, d: 2.60, y: 0.05, x: 0, z: 0, col: '#161619', r: 0.34, m: 0.55, start: 0.21, tex: null },
+    // Layer 1: Brushed silver perimeter chassis
+    { w: 2.38, h: 0.06, d: 2.46, y: 0.13, x: 0, z: 0, col: '#c8c8d0', r: 0.22, m: 0.88, start: 0.24, tex: null },
+    // Layer 2: Mist white header bar tile
+    { w: 2.18, h: 0.07, d: 0.48, y: 0.20, x: 0, z: -0.84, col: '#f5f5f7', r: 0.22, m: 0.04, start: 0.27, tex: 'header' },
+    // Layer 3: Hero editorial panel
+    { w: 2.18, h: 0.08, d: 0.96, y: 0.21, x: 0, z: -0.02, col: '#ffffff', r: 0.18, m: 0.04, start: 0.30, tex: 'hero' },
+    // Layer 4: Left bottom card (Mist)
+    { w: 1.04, h: 0.07, d: 0.72, y: 0.20, x: -0.57, z: 0.92, col: '#f5f5f7', r: 0.22, m: 0.04, start: 0.33, tex: 'light' },
+    // Layer 5: Right bottom card (Onyx Signature!)
+    { w: 1.04, h: 0.07, d: 0.72, y: 0.20, x: 0.57, z: 0.92, col: '#18181b', r: 0.24, m: 0.35, start: 0.35, tex: 'dark' },
+    // Layer 6: Companion mobile slab sliding alongside!
+    { w: 0.78, h: 0.09, d: 1.54, y: 0.05, x: -1.96, z: 0.24, col: '#d4d4dc', r: 0.20, m: 0.82, start: 0.37, tex: null },
+    // Layer 7: Phone luminous glass screen on top of mobile slab
+    { w: 0.68, h: 0.03, d: 1.42, y: 0.11, x: -1.96, z: 0.24, col: '#f5f5f7', r: 0.12, m: 0.06, start: 0.39, tex: 'hero' },
+    // Layer 8: Molten glossy magenta seal button poured onto the hero card!
+    { w: 0.58, h: 0.06, d: 0.22, y: 0.28, x: -0.54, z: 0.18, col: '#d6246e', r: 0.08, m: 0.14, start: 0.34, tex: null }
+  ];
+
+  const layers = layerSpecs.map((s) => {
+    let mat;
+    if (s.tex) {
+      mat = [
+        new THREE.MeshStandardMaterial({ color: s.col, roughness: s.r, metalness: s.m }),
+        new THREE.MeshStandardMaterial({ color: s.col, roughness: s.r, metalness: s.m }),
+        new THREE.MeshStandardMaterial({ map: makeTileTexture(s.tex), roughness: 0.28, metalness: 0.04 }),
+        new THREE.MeshStandardMaterial({ color: s.col, roughness: s.r, metalness: s.m }),
+        new THREE.MeshStandardMaterial({ color: s.col, roughness: s.r, metalness: s.m }),
+        new THREE.MeshStandardMaterial({ color: s.col, roughness: s.r, metalness: s.m })
+      ];
+    } else {
+      mat = new THREE.MeshPhysicalMaterial({
+        color: s.col,
+        roughness: s.r,
+        metalness: s.m,
+        clearcoat: s.col === '#d6246e' ? 1.0 : 0.45,
+        clearcoatRoughness: 0.06,
+        emissive: s.col === '#d6246e' ? '#4a0620' : '#000000',
+        emissiveIntensity: 0.45
+      });
+    }
+    const geo = s.tex ? new THREE.BoxGeometry(s.w, s.h, s.d) : new RoundedBoxGeometry(s.w, s.h, s.d, 3, 0.025);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.position.set(s.x, s.y + 3.0, s.z);
+    mesh.scale.setScalar(0.001);
+    stackGroup.add(mesh);
+    return { mesh, spec: s };
   });
-  const coreHalo = new THREE.Sprite(haloMat);
-  coreHalo.scale.set(1.9, 1.9, 1);
-  coreGroup.add(coreHalo);
 
-  /* --- ACT 0/1: Concentric Liquid-Mirror Ripple Rings (on floor) --- */
-  const rippleGroup = new THREE.Group();
-  rippleGroup.position.y = 0.012;
-  scene.add(rippleGroup);
+  /* ==================================================================
+     C. FIVE MACHINED EYELETS / RINGS (threaded sequentially by the same filament!)
+     Placed at exact curve knots: indices 10..14
+     ================================================================== */
+  const eyeletPts = [
+    threadControlPts[10],
+    threadControlPts[11],
+    threadControlPts[12],
+    threadControlPts[13],
+    threadControlPts[14]
+  ];
+  const eyeletFracs = [0.57, 0.625, 0.675, 0.725, 0.78];
 
-  const ripples = [0.75, 1.25, 1.85, 2.55, 3.35].map((r, i) => {
-    const mat = new THREE.MeshBasicMaterial({
-      color: i === 0 ? '#e8407f' : '#52525a',
-      transparent: true,
-      opacity: 0,
-      side: THREE.DoubleSide
+  const eyelets = eyeletPts.map((pt, i) => {
+    const g = new THREE.Group();
+    g.position.copy(pt);
+    const ringMat = new THREE.MeshStandardMaterial({
+      color: '#52525a',
+      roughness: 0.20,
+      metalness: 0.90,
+      emissive: '#000000',
+      emissiveIntensity: 0
     });
-    const m = new THREE.Mesh(new THREE.RingGeometry(r, r + (i === 0 ? 0.018 : 0.010), 96), mat);
-    m.rotation.x = -Math.PI / 2;
-    rippleGroup.add(m);
-    return { m, mat, baseR: r };
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.036, 20, 48), ringMat);
+    ring.rotation.y = Math.PI * 0.5;
+    ring.castShadow = true;
+    g.add(ring);
+
+    // Pedestal pin grounding each eyelet cleanly onto the obsidian studio floor
+    const pinMat = new THREE.MeshStandardMaterial({ color: '#1c1c20', roughness: 0.35, metalness: 0.75 });
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.038, pt.y - 0.20, 16), pinMat);
+    pin.position.y = -(pt.y - 0.20) / 2 - 0.20;
+    g.add(pin);
+
+    g.scale.setScalar(0.001);
+    world.add(g);
+    return { g, ringMat, pt, trigFrac: eyeletFracs[i] };
   });
 
-  /* --- ACT 1: Architectural Perspective Blades ("Clear the noise") --- */
-  const bladeGroup = new THREE.Group();
-  scene.add(bladeGroup);
-
-  const bladeMat = new THREE.MeshStandardMaterial({
-    color: '#1e1e22',
-    roughness: 0.22,
-    metalness: 0.85,
-    transparent: true,
-    opacity: 0
-  });
-  const bladeEdgeMat = new THREE.MeshBasicMaterial({
+  /* ==================================================================
+     D. THE "KNITWEAR" PULL-BACK REVEAL — GIANT ROUND FULL STOP + WORDMARK
+     At scroll 0.84 -> 1.00, the camera pulls way back revealing the
+     ENTIRE crafted sculpture literally sits inside the round magenta dot
+     at the end of the monumental "anndeavour." wordmark!
+     ================================================================== */
+  const revealRingMat = new THREE.MeshBasicMaterial({
     color: '#e8407f',
     transparent: true,
-    opacity: 0
-  });
-  const blades = [];
-  for (let i = 0; i < 10; i++) {
-    const z = 1.6 - i * 0.72;
-    const w = 1.6 + i * 0.34;
-    const pair = [];
-    [-1, 1].forEach((side) => {
-      const m = new THREE.Mesh(new RoundedBoxGeometry(0.05, 2.4, 0.24, 2, 0.012), bladeMat);
-      const edge = new THREE.Mesh(new THREE.BoxGeometry(0.016, 2.28, 0.018), bladeEdgeMat);
-      edge.position.set(-side * 0.028, 0, 0.122);
-      m.add(edge);
-      m.position.set(side * w, 1.2, z);
-      bladeGroup.add(m);
-      pair.push({ m, side, baseX: side * w, z });
-    });
-    blades.push(pair);
-  }
-
-  /* --- ACT 2 & 3: Machined Exploded-View Glass & Titanium Monolith --- */
-  const monoGroup = new THREE.Group();
-  monoGroup.position.set(0, 1.52, 0);
-  scene.add(monoGroup);
-
-  // Layer 1 (Back): Matte-onyx structural backplate
-  const backMat = new THREE.MeshStandardMaterial({
-    color: '#16161a', roughness: 0.28, metalness: 0.65, transparent: true, opacity: 0
-  });
-  const layerBack = new THREE.Mesh(new RoundedBoxGeometry(1.94, 2.82, 0.07, 4, 0.10), backMat);
-  layerBack.castShadow = true;
-  monoGroup.add(layerBack);
-
-  // Layer 2: Glowing laser-etched magenta circuit board (always sharp & crisp!)
-  const circuitMat = new THREE.MeshBasicMaterial({
-    map: makeCircuitTexture(),
-    transparent: true,
-    opacity: 0
-  });
-  const layerCircuit = new THREE.Mesh(new THREE.PlaneGeometry(1.78, 2.66), circuitMat);
-  monoGroup.add(layerCircuit);
-
-  // Layer 3: HOLLOW machined titanium perimeter frame (4 bevelled rails — see cleanly through!)
-  const frameMat = new THREE.MeshStandardMaterial({
-    color: '#d4d4dc', roughness: 0.18, metalness: 0.94, transparent: true, opacity: 0
-  });
-  const frameOuter = new THREE.Group();
-  const railVGeo = new RoundedBoxGeometry(0.08, 2.90, 0.06, 3, 0.02);
-  const railHGeo = new RoundedBoxGeometry(2.02, 0.08, 0.06, 3, 0.02);
-  const rL = new THREE.Mesh(railVGeo, frameMat); rL.position.x = -0.97;
-  const rR = new THREE.Mesh(railVGeo, frameMat); rR.position.x = 0.97;
-  const rT = new THREE.Mesh(railHGeo, frameMat); rT.position.y = 1.41;
-  const rB = new THREE.Mesh(railHGeo, frameMat); rB.position.y = -1.41;
-  frameOuter.add(rL, rR, rT, rB);
-  monoGroup.add(frameOuter);
-
-  // Layer 4: Crisp floating vector UI glass layer
-  const uiMat = new THREE.MeshBasicMaterial({
-    map: makeInterfacePlaneTexture(),
-    transparent: true,
     opacity: 0,
-    depthWrite: false
+    fog: false
   });
-  const layerUI = new THREE.Mesh(new THREE.PlaneGeometry(1.80, 2.68), uiMat);
-  monoGroup.add(layerUI);
+  const revealDisc = new THREE.Mesh(new THREE.RingGeometry(4.85, 5.18, 128), revealRingMat);
+  revealDisc.rotation.x = -Math.PI / 2;
+  revealDisc.position.set(1.2, 0.015, 0.0);
+  scene.add(revealDisc);
 
-  // Layer 5 (Front): Ultra-clear sapphire optical glass (crisp sheen, never murky!)
-  const sapphireMat = new THREE.MeshPhysicalMaterial({
-    color: '#ffffff',
-    roughness: 0.05,
-    metalness: 0.12,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.02,
-    envMapIntensity: 2.0,
-    transparent: true,
-    opacity: 0,
-    depthWrite: false
-  });
-  const layerGlass = new THREE.Mesh(new RoundedBoxGeometry(1.94, 2.82, 0.025, 3, 0.08), sapphireMat);
-  const glassRimMat = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0 });
-  const grEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.94, 2.82, 0.025)), glassRimMat);
-  layerGlass.add(grEdges);
-  monoGroup.add(layerGlass);
-
-  // Flanking precision lens rings for Act 2 ("Form")
-  const lensRings = [1.85, 2.18, 2.48].map((r, i) => {
-    const mat = new THREE.MeshStandardMaterial({
-      color: i === 1 ? '#e8407f' : '#a1a1a6',
-      roughness: 0.18,
-      metalness: 0.92,
-      transparent: true,
-      opacity: 0
-    });
-    const m = new THREE.Mesh(new THREE.TorusGeometry(r, i === 1 ? 0.012 : 0.008, 16, 128), mat);
-    monoGroup.add(m);
-    return { m, mat };
-  });
-
-  /* --- ACT 4: Kinetic Orbital Gimbal Gyro + 5 Curved Light Arcs --- */
-  const gyroGroup = new THREE.Group();
-  gyroGroup.position.set(0, 1.56, 0);
-  scene.add(gyroGroup);
-
-  const gyroSpecs = [
-    { r: 1.38, tube: 0.022, col: '#d4d4dc', m: 0.95, rough: 0.14, rx: 1.12, ry: 0.25 },
-    { r: 1.82, tube: 0.018, col: '#e8407f', m: 0.40, rough: 0.18, rx: 0.45, ry: 1.25 },
-    { r: 2.28, tube: 0.014, col: '#636366', m: 0.90, rough: 0.20, rx: 1.48, ry: -0.62 }
-  ];
-  const gyroRings = gyroSpecs.map((s) => {
-    const mat = new THREE.MeshStandardMaterial({
-      color: s.col, metalness: s.m, roughness: s.rough, transparent: true, opacity: 0
-    });
-    const m = new THREE.Mesh(new THREE.TorusGeometry(s.r, s.tube, 20, 140), mat);
-    m.rotation.set(s.rx, s.ry, 0);
-    gyroGroup.add(m);
-    return { m, mat, spec: s };
-  });
-
-  // 5 satellite automation nodes orbiting + pulsing energy arcs to center
-  const satNodes = [];
-  for (let i = 0; i < 5; i++) {
-    const ang = (i / 5) * Math.PI * 2;
-    const rad = i % 2 === 0 ? 2.28 : 1.82;
-    const mat = new THREE.MeshPhysicalMaterial({
-      color: i === 2 ? '#18181b' : '#f5f5f7',
-      roughness: 0.14,
-      metalness: i === 2 ? 0.55 : 0.2,
-      clearcoat: 1.0,
-      transparent: true,
-      opacity: 0
-    });
-    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.14, 32, 32), mat);
-    gyroGroup.add(orb);
-
-    const pMat = new THREE.MeshBasicMaterial({ color: '#ff8bbd', transparent: true, opacity: 0 });
-    const pulse = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 12), pMat);
-    gyroGroup.add(pulse);
-
-    const arcMat = new THREE.LineBasicMaterial({ color: '#e8407f', transparent: true, opacity: 0 });
-    const arcGeo = new THREE.BufferGeometry();
-    const arcPts = new Float32Array(25 * 3);
-    arcGeo.setAttribute('position', new THREE.BufferAttribute(arcPts, 3));
-    const arcLine = new THREE.Line(arcGeo, arcMat);
-    gyroGroup.add(arcLine);
-
-    satNodes.push({ orb, mat, pulse, pMat, arcLine, arcGeo, arcMat, baseAng: ang, rad });
-  }
-
-  /* --- ACT 5: Cathedral Volumetric Spotlight + 260 Bokeh Embers --- */
-  const beam = makeCathedralBeam();
-  scene.add(beam.mesh);
-
-  const PCOUNT = 260;
-  const pArr = new Float32Array(PCOUNT * 3);
-  const pSpd = new Float32Array(PCOUNT);
-  for (let i = 0; i < PCOUNT; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const r = Math.pow(Math.random(), 0.65) * 2.2;
-    pArr[i * 3] = Math.cos(a) * r;
-    pArr[i * 3 + 1] = Math.random() * 6.0;
-    pArr[i * 3 + 2] = Math.sin(a) * r;
-    pSpd[i] = 0.20 + Math.random() * 0.36;
-  }
-  const pGeo = new THREE.BufferGeometry();
-  pGeo.setAttribute('position', new THREE.BufferAttribute(pArr, 3));
-  const pMat = new THREE.PointsMaterial({
-    color: '#ffe8f1',
-    size: 0.068,
-    map: makeGlowTex('rgba(255,255,255,1)', 'rgba(255,190,220,0.45)', 'rgba(255,190,220,0)'),
+  // Subtle magenta translucent fill inside the giant dot so the whole story glows as "."
+  const revealFillMat = new THREE.MeshBasicMaterial({
+    color: '#d6246e',
     transparent: true,
     opacity: 0,
     depthWrite: false,
-    blending: THREE.AdditiveBlending
+    fog: false
   });
-  const embers = new THREE.Points(pGeo, pMat);
-  scene.add(embers);
+  const revealFill = new THREE.Mesh(new THREE.CircleGeometry(4.85, 128), revealFillMat);
+  revealFill.rotation.x = -Math.PI / 2;
+  revealFill.position.set(1.2, 0.012, 0.0);
+  scene.add(revealFill);
 
-  /* --- ACT 6: Monumental Onyx Staircase Plinths (flush magenta edge inlay) --- */
-  const plinthHeights = [0.64, 1.24, 1.92];
-  const plinthXs = [-0.65, 0.72, 2.09];
-  const plinthMat = new THREE.MeshStandardMaterial({
-    color: '#1f1f24', roughness: 0.22, metalness: 0.72, transparent: true, opacity: 0
+  // Monumental crisp white "anndeavour" wordmark unaffected by atmospheric fog!
+  const wmMat = new THREE.MeshBasicMaterial({
+    map: makeRevealWordmarkTexture(),
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    fog: false
   });
-  const plinthEdgeMat = new THREE.MeshBasicMaterial({
-    color: '#e8407f', transparent: true, opacity: 0
-  });
-  const plinths = plinthHeights.map((h, i) => {
-    const m = new THREE.Mesh(new RoundedBoxGeometry(1.12, h, 1.12, 4, 0.045), plinthMat);
-    m.castShadow = true;
-    m.receiveShadow = true;
-    // Flush hairline magenta border inset cleanly inside the top bevel
-    const rim = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.BoxGeometry(1.04, 0.012, 1.04)),
-      plinthEdgeMat
-    );
-    rim.position.y = h / 2 + 0.002;
-    m.add(rim);
-    m.position.set(plinthXs[i], -h / 2 - 0.2, 0);
-    scene.add(m);
-    return { m, h, x: plinthXs[i] };
-  });
+  const wmPlane = new THREE.Mesh(new THREE.PlaneGeometry(34, 6.4), wmMat);
+  wmPlane.rotation.x = -Math.PI / 2;
+  wmPlane.position.set(-20.8, 0.02, 0.15);
+  scene.add(wmPlane);
 
-  /* --- Smooth Mouse Parallax --- */
+  /* --- Pointer parallax --- */
   let ptrX = 0, ptrY = 0, curPtrX = 0, curPtrY = 0;
   window.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
@@ -578,7 +426,6 @@ export function initAnndeavour3D(canvas, refs) {
     ptrY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
   }, { passive: true });
 
-  /* --- Sizing --- */
   let viewW = 1440, viewH = 900;
   function resize(w, h) {
     viewW = w; viewH = h;
@@ -587,298 +434,150 @@ export function initAnndeavour3D(canvas, refs) {
     camera.updateProjectionMatrix();
   }
 
-  /* --- Per-Frame Update driven by smooth scroll progress p (0..1) --- */
+  const camTarget = new THREE.Vector3();
   const tmpVec = new THREE.Vector3();
-  const camTarget = new THREE.Vector3(0, 1.2, 0);
 
+  /* ------------------------------------------------------------------
+     3. Continuous Frame Update — ZERO cuts, ONE continuous thread!
+     ------------------------------------------------------------------ */
   function update(p, elapsed) {
     curPtrX = lerp(curPtrX, ptrX, 0.05);
     curPtrY = lerp(curPtrY, ptrY, 0.05);
     const portrait = viewH > viewW;
-    const distMul = portrait ? 1.52 : 1.0;
+    const distMul = portrait ? 1.48 : 1.0;
 
     // --------------------------------------------------------------
-    // 1. SWEEPING CINEMA CAMERA CHOREOGRAPHY
+    // 1. CONTINUOUS SINGLE-SHOT CAMERA CHOREOGRAPHY
     // --------------------------------------------------------------
-    let cx = 0, cy = 1.48, cz = 7.4;
-    let tx = 0, ty = 0.85, tz = 0;
+    let cx = -1.65, cy = 2.75, cz = 5.8;
+    let tx = -2.25, ty = 0.08, tz = 0.45;
 
-    // Act 0 -> Act 1: low dramatic horizon skim through perspective blades
-    const k1 = seg(p, 0.13, 0.26);
-    cx = lerp(0, 0.0, k1);
-    cy = lerp(1.48, 0.92, k1);
-    cz = lerp(7.4, 6.2, k1);
-    ty = lerp(0.85, 1.22, k1);
+    // Act 1 (0.10 -> 0.27): Glides right alongside the rolling ball drawing the silk curve
+    const c1 = easeInOut(seg(p, 0.10, 0.26));
+    cx = lerp(cx, -0.5, c1);
+    cy = lerp(cy, 3.6, c1);
+    cz = lerp(cz, 6.0, c1);
+    tx = lerp(tx, -0.2, c1);
+    tz = lerp(tz, 0.1, c1);
 
-    // Act 2: sculptural three-quarter push around vertical monolith
-    const k2 = seg(p, 0.26, 0.39);
-    cx = lerp(cx, 1.65, k2);
-    cy = lerp(cy, 1.55, k2);
-    cz = lerp(cz, 6.6, k2);
-    ty = lerp(ty, 1.48, k2);
+    // Act 2 (0.26 -> 0.50): Drops into dramatic macro 3/4 isometric view as layers stack!
+    const c2 = easeInOut(seg(p, 0.26, 0.44));
+    cx = lerp(cx, -2.6, c2);
+    cy = lerp(cy, 3.1, c2);
+    cz = lerp(cz, 5.2, c2);
+    tx = lerp(tx, -0.35, c2);
+    ty = lerp(ty, 0.25, c2);
+    tz = lerp(tz, 0.12, c2);
 
-    // Act 3: dramatic isometric exploded-hardware teardown angle
-    const k3 = seg(p, 0.39, 0.51);
-    cx = lerp(cx, -3.35, k3);
-    cy = lerp(cy, 2.15, k3);
-    cz = lerp(cz, 6.2, k3);
-    ty = lerp(ty, 1.48, k3);
+    // Act 3 (0.50 -> 0.78): Pans gracefully rightward following the thread through 5 eyelets!
+    const c3 = easeInOut(seg(p, 0.50, 0.76));
+    cx = lerp(cx, 3.6, c3);
+    cy = lerp(cy, 2.35, c3);
+    cz = lerp(cz, 5.9, c3);
+    tx = lerp(tx, 3.35, c3);
+    ty = lerp(ty, 0.42, c3);
+    tz = lerp(tz, -0.05, c3);
 
-    // Act 4: high orbital crane looking across kinetic gyro
-    const k4 = seg(p, 0.52, 0.63);
-    cx = lerp(cx, 1.2, k4);
-    cy = lerp(cy, 2.8, k4);
-    cz = lerp(cz, 7.6, k4);
-    ty = lerp(ty, 1.54, k4);
+    // Act 4 (0.76 -> 0.89): THE "KNITWEAR" PULL-BACK — locks square & upright over monumental "anndeavour."!
+    const c4 = easeInOut(seg(p, 0.76, 0.89));
+    cx = lerp(cx, -14.8, c4);
+    cy = lerp(cy, 49.0, c4);
+    cz = lerp(cz, 18.0, c4);
+    tx = lerp(tx, -14.8, c4);
+    ty = lerp(ty, 0.0, c4);
+    tz = lerp(tz, 0.0, c4);
 
-    // Act 5: low cathedral hero tilt up into volumetric spotlight
-    const k5 = seg(p, 0.65, 0.76);
-    cx = lerp(cx, 0, k5);
-    cy = lerp(cy, 0.92, k5);
-    cz = lerp(cz, 6.9, k5);
-    ty = lerp(ty, 1.72, k5);
-
-    // Act 6: architectural three-quarter sweep beside right-aligned staircase
-    const k6 = seg(p, 0.78, 0.89);
-    cx = lerp(cx, -2.05, k6);
-    cy = lerp(cy, 1.92, k6);
-    cz = lerp(cz, 7.4, k6);
-    tx = lerp(tx, 0.35, k6);
-    ty = lerp(ty, 1.08, k6);
-
-    camera.position.set(cx + curPtrX * 0.40, cy - curPtrY * 0.22, cz * distMul);
+    camera.position.set(cx + curPtrX * (0.45 * (1 - c4 * 0.7)), cy - curPtrY * (0.22 * (1 - c4 * 0.7)), cz * distMul);
     camTarget.set(tx, ty, tz);
     camera.lookAt(camTarget);
 
     // --------------------------------------------------------------
-    // 2. HERO MAGENTA CORE SPHERE
+    // 2. CONTINUOUS THREAD DRAWING & HERO BALL (never disappears!)
     // --------------------------------------------------------------
-    let sx = 0, sy = 0.36, sz = 0, sc = 1, sOp = 1;
+    const drawProgress = clamp((p - 0.04) / 0.80, 0, 1);
+    const drawSmooth = easeInOut(drawProgress);
+    threadGeo.setDrawRange(0, Math.floor(totalIdx * drawSmooth));
+    threadMesh.visible = drawProgress > 0.002;
 
-    // Opening detachment straight from the exact SVG dot in anndeavour.
-    const introFade = seg(p, 0.012, 0.042);
-    if (p < 0.14 && refs && refs.introDot && refs.filmStage) {
+    // Hero ball literally rides the exact leading tip of the thread!
+    if (p < 0.08 && refs && refs.introDot && refs.filmStage) {
+      // Smooth opening handoff from the exact flat SVG full stop
       const dr = refs.introDot.getBoundingClientRect();
       const sr = refs.filmStage.getBoundingClientRect();
       const ndcX = ((dr.left + dr.width * 0.5 - sr.left) / Math.max(1, sr.width)) * 2 - 1;
       const ndcY = -((dr.top + dr.height * 0.5 - sr.top) / Math.max(1, sr.height)) * 2 + 1;
       tmpVec.set(ndcX, ndcY, 0.5).unproject(camera);
       const dir = tmpVec.sub(camera.position).normalize();
-      const tP = -camera.position.z / dir.z;
-      const startW = camera.position.clone().add(dir.multiplyScalar(tP));
-      const ft = easeInOut((p - 0.018) / 0.102);
-      sx = lerp(startW.x, 0, ft);
-      sy = lerp(startW.y, 0.36, ft) + Math.sin(ft * Math.PI) * 0.78;
-      sz = lerp(startW.z, 0, ft);
-      sc = lerp(0.28, 1.0, ft);
-      sOp = introFade;
+      const tHit = (0.26 - camera.position.y) / dir.y;
+      const startW = camera.position.clone().add(dir.multiplyScalar(Math.max(1.5, Math.min(tHit, 10))));
+      const ft = easeInOut(seg(p, 0.012, 0.068));
+      const p0 = masterCurve.getPoint(0);
+      heroBall.position.set(lerp(startW.x, p0.x, ft), lerp(startW.y, p0.y + 0.24, ft) + Math.sin(ft * Math.PI) * 0.45, lerp(startW.z, p0.z, ft));
+      heroBall.scale.setScalar(lerp(0.45, 1.0, ft));
+      heroBall.visible = p > 0.012;
+    } else {
+      const tip = masterCurve.getPoint(clamp(drawSmooth, 0, 1));
+      heroBall.position.set(tip.x, tip.y + 0.24, tip.z);
+      // Roll rotation along path
+      heroBall.rotation.z = -drawSmooth * 22;
+      heroBall.scale.setScalar(lerp(1.0, 0.85, c4));
+      heroBall.visible = true;
     }
 
-    // Act 1: glide forward at eye height down the blade corridor
-    if (p >= 0.14) {
-      const a1 = seg(p, 0.14, 0.25);
-      sy = lerp(0.36, 1.24, a1);
-      sz = lerp(0, -0.35, a1);
-      sc = lerp(1.0, 0.92, a1);
-    }
-    // Act 2 & 3: become the luminous heart inside the monolith & exploded chip
-    const a2 = seg(p, 0.26, 0.36);
-    if (a2 > 0) {
-      sy = lerp(sy, 1.48, a2);
-      sz = lerp(sz, 0.0, a2);
-      sc = lerp(sc, 0.68, a2);
-    }
-    // Act 4: swell into the glowing magenta core of the gimbal gyro
-    const a4 = seg(p, 0.52, 0.62);
-    if (a4 > 0) {
-      sy = lerp(sy, 1.56, a4);
-      sc = lerp(sc, 1.08, a4);
-    }
-    // Act 5: hover calm inside the cathedral light beam
-    const a5 = seg(p, 0.66, 0.75);
-    if (a5 > 0) {
-      sy = lerp(sy, 1.72, a5);
-      sc = lerp(sc, 1.15, a5);
-    }
-    // Act 6: arc smoothly to crown the tallest Signature plinth
-    const a6 = seg(p, 0.79, 0.90);
-    if (a6 > 0) {
-      sx = lerp(sx, plinthXs[2], a6);
-      sy = lerp(sy, plinthHeights[2] + 0.36, a6) + Math.sin(a6 * Math.PI) * 1.1;
-      sz = lerp(sz, 0, a6);
-      sc = lerp(sc, 1.0, a6);
+    // Active molten pulse bead racing smoothly along the already-drawn thread!
+    if (drawSmooth > 0.12) {
+      const pt = ((elapsed * 0.22) % 1) * drawSmooth;
+      const pp = masterCurve.getPoint(pt);
+      pulseBead.position.copy(pp);
+      pulseMat.opacity = Math.sin(((elapsed * 0.22) % 1) * Math.PI) * 0.92;
+    } else {
+      pulseMat.opacity = 0;
     }
 
-    const idleFloat = p > 0.15 && p < 0.88 ? Math.sin(elapsed * 1.7) * 0.04 : 0;
-    coreGroup.position.set(sx, sy + idleFloat, sz);
-    coreGroup.scale.setScalar(sc);
-    coreGroup.visible = sOp > 0.01;
-    coreMat.transparent = sOp < 0.99;
-    coreMat.opacity = sOp;
-    haloMat.opacity = sOp * (0.38 + Math.sin(elapsed * 2.2) * 0.06);
-
-    const hF = clamp(1 - (coreGroup.position.y - 0.36) / 3.4, 0.10, 1);
-    sphereShadow.position.set(sx, 0.005, sz);
-    sphereShadow.scale.setScalar(lerp(1.5, 0.95, hF) * sc);
-    shadowMat.opacity = sOp * hF * 0.78;
-
     // --------------------------------------------------------------
-    // 3. CONCENTRIC LIQUID-MIRROR RIPPLE RINGS (Act 0, 1, 5)
+    // 3. TACTILE LAYERED INTERFACE STACK (stays visible forever!)
     // --------------------------------------------------------------
-    const ripOp = Math.max(
-      seg(p, 0.09, 0.16) * (1 - seg(p, 0.28, 0.34)),
-      seg(p, 0.65, 0.72) * (1 - seg(p, 0.80, 0.85))
-    );
-    ripples.forEach((rp, i) => {
-      rp.m.visible = ripOp > 0.01;
-      const pulse = 1 + Math.sin(elapsed * 1.4 - i * 0.85) * 0.025;
-      rp.m.scale.setScalar(pulse);
-      rp.mat.opacity = ripOp * (i === 0 ? 0.68 : 0.36 - i * 0.05);
-    });
-
-    // --------------------------------------------------------------
-    // 4. PERSPECTIVE BLADE CORRIDOR (Act 1)
-    // --------------------------------------------------------------
-    const bIn = seg(p, 0.14, 0.21);
-    const bOut = 1 - seg(p, 0.27, 0.33);
-    const bOp = bIn * bOut;
-    bladeGroup.visible = bOp > 0.01;
-    bladeMat.opacity = bOp;
-    bladeEdgeMat.opacity = bOp * 0.82;
-    blades.forEach((pair, i) => {
-      const slide = easeOut(seg(p, 0.13 + i * 0.006, 0.22 + i * 0.006));
-      pair.forEach(({ m, side, baseX }) => {
-        m.position.x = lerp(baseX + side * 2.4, baseX * 0.86, slide);
-        m.position.y = lerp(-0.8, 1.2, slide);
-      });
-    });
-
-    // --------------------------------------------------------------
-    // 5. MACHINED MONOLITH & EXPLODED-VIEW HARDWARE (Act 2 & 3)
-    // --------------------------------------------------------------
-    const mIn = seg(p, 0.26, 0.33);
-    const mOut = 1 - seg(p, 0.51, 0.57);
-    const mOp = mIn * mOut;
-    monoGroup.visible = mOp > 0.01;
-
-    // Explode layers cleanly along Z-axis during Act 3 (p: 0.39 -> 0.50)
-    const exp = easeInOut(seg(p, 0.38, 0.46)) * (1 - easeInOut(seg(p, 0.50, 0.55)));
-    layerBack.position.z = lerp(-0.08, -1.25, exp);
-    layerCircuit.position.z = lerp(-0.03, -0.58, exp);
-    frameOuter.position.z = lerp(0.0, 0.0, exp);
-    layerUI.position.z = lerp(0.04, 0.62, exp);
-    layerGlass.position.z = lerp(0.08, 1.24, exp);
-
-    backMat.opacity = mOp;
-    circuitMat.opacity = mOp * clamp(0.28 + exp * 0.72, 0, 1);
-    frameMat.opacity = mOp;
-    uiMat.opacity = mOp * clamp(0.68 + exp * 0.32, 0, 1);
-    sapphireMat.opacity = mOp * 0.14;
-    glassRimMat.opacity = mOp * 0.42;
-
-    monoGroup.rotation.y = lerp(0.22, -0.46, seg(p, 0.28, 0.52)) + curPtrX * 0.12;
-    monoGroup.rotation.x = lerp(0.0, 0.06, exp) - curPtrY * 0.06;
-    monoGroup.position.y = 1.52 + Math.sin(elapsed * 1.2) * 0.03;
-
-    // Flanking orbital lens rings peak during Act 2
-    const lrOp = seg(p, 0.27, 0.34) * (1 - seg(p, 0.40, 0.45));
-    lensRings.forEach((lr, i) => {
-      lr.m.visible = lrOp > 0.01;
-      lr.mat.opacity = lrOp * 0.85;
-      lr.m.rotation.set(
-        elapsed * (0.18 + i * 0.07) + i * 0.9,
-        elapsed * (0.12 + i * 0.05) + i * 0.6,
-        0
-      );
-    });
-
-    // --------------------------------------------------------------
-    // 6. KINETIC ORBITAL GIMBAL GYRO + 5 LIGHT ARCS (Act 4)
-    // --------------------------------------------------------------
-    const gIn = seg(p, 0.52, 0.58);
-    const gOut = 1 - seg(p, 0.66, 0.72);
-    const gOp = gIn * gOut;
-    gyroGroup.visible = gOp > 0.01;
-    gyroRings.forEach((gr, i) => {
-      gr.mat.opacity = gOp * (i === 1 ? 0.95 : 0.78);
-      gr.m.rotation.x = gr.spec.rx + elapsed * (0.28 + i * 0.12);
-      gr.m.rotation.y = gr.spec.ry + elapsed * (0.22 - i * 0.08);
-      gr.m.scale.setScalar(lerp(0.65, 1.0, easeOut(gIn)));
-    });
-
-    satNodes.forEach((sn, i) => {
-      const a = sn.baseAng + elapsed * (0.34 + (i % 2) * 0.12);
-      const ex = Math.cos(a) * sn.rad * lerp(0.4, 1.0, easeOut(gIn));
-      const ey = Math.sin(a * 1.3 + i) * 0.85 * lerp(0.4, 1.0, easeOut(gIn));
-      const ez = Math.sin(a) * sn.rad * 0.58;
-      sn.orb.position.set(ex, ey, ez);
-      sn.mat.opacity = gOp;
-      sn.arcMat.opacity = gOp * 0.72;
-
-      // Update curved energy arc from core -> satellite
-      const arr = sn.arcGeo.attributes.position.array;
-      const midX = ex * 0.5;
-      const midY = ey * 0.5 + 0.55;
-      const midZ = ez * 0.5;
-      for (let k = 0; k < 25; k++) {
-        const t = k / 24;
-        const u = 1 - t;
-        arr[k * 3] = 2 * u * t * midX + t * t * ex;
-        arr[k * 3 + 1] = 2 * u * t * midY + t * t * ey;
-        arr[k * 3 + 2] = 2 * u * t * midZ + t * t * ez;
+    layers.forEach(({ mesh, spec }) => {
+      const lt = seg(p, spec.start, spec.start + 0.085);
+      if (lt <= 0.001) {
+        mesh.visible = false;
+        return;
       }
-      sn.arcGeo.attributes.position.needsUpdate = true;
-
-      // Travelling light bead
-      const pt = (elapsed * 0.65 + i * 0.2) % 1;
-      const pu = 1 - pt;
-      sn.pulse.position.set(
-        2 * pu * pt * midX + pt * pt * ex,
-        2 * pu * pt * midY + pt * pt * ey,
-        2 * pu * pt * midZ + pt * pt * ez
-      );
-      sn.pMat.opacity = gOp * Math.sin(pt * Math.PI);
+      mesh.visible = true;
+      const drop = easeOutBack(lt);
+      mesh.position.set(spec.x, lerp(spec.y + 2.2, spec.y, drop), spec.z);
+      mesh.scale.setScalar(lerp(0.88, 1.0, easeOut(lt)));
     });
 
     // --------------------------------------------------------------
-    // 7. CATHEDRAL SPOTLIGHT + BOKEH EMBERS (Act 5)
+    // 4. FIVE MACHINED EYELETS (pop up ahead of thread, glow magenta when threaded!)
     // --------------------------------------------------------------
-    const sIn = seg(p, 0.65, 0.71);
-    const sOut = 1 - seg(p, 0.79, 0.84);
-    const spotOp = sIn * sOut;
-    beam.mesh.visible = spotOp > 0.01;
-    beam.mat.uniforms.uOpacity.value = spotOp;
-    beam.mat.uniforms.uTime.value = elapsed;
+    eyelets.forEach((ey, i) => {
+      const rise = easeOutBack(seg(p, 0.44 + i * 0.02, 0.52 + i * 0.02));
+      ey.g.visible = rise > 0.005;
+      ey.g.scale.setScalar(Math.max(0.001, rise));
 
-    embers.visible = spotOp > 0.01;
-    pMat.opacity = spotOp * 0.88;
-    if (embers.visible) {
-      const a = pGeo.attributes.position.array;
-      for (let i = 0; i < PCOUNT; i++) {
-        let py = a[i * 3 + 1] + pSpd[i] * 0.014;
-        if (py > 6.0) py = 0.08;
-        a[i * 3 + 1] = py;
-      }
-      pGeo.attributes.position.needsUpdate = true;
-    }
-
-    // --------------------------------------------------------------
-    // 8. MONUMENTAL ONYX STAIRCASE PLINTHS (Act 6)
-    // --------------------------------------------------------------
-    const plOp = seg(p, 0.79, 0.85);
-    plinthMat.opacity = plOp;
-    plinthEdgeMat.opacity = plOp * 0.92;
-    plinths.forEach((pl, i) => {
-      const rise = easeOut(seg(p, 0.80 + i * 0.015, 0.88 + i * 0.015));
-      pl.m.visible = plOp > 0.01;
-      pl.m.position.y = lerp(-pl.h / 2 - 0.15, pl.h / 2, rise);
+      // Ignites luminous magenta the exact moment the thread passes through!
+      const lit = seg(drawSmooth, ey.trigFrac - 0.03, ey.trigFrac + 0.02);
+      ey.ringMat.color.set(lit > 0.2 ? '#e8407f' : '#636366');
+      ey.ringMat.emissive.set('#d6246e');
+      ey.ringMat.emissiveIntensity = lit * 1.15;
     });
 
-    // Dynamic floor glow pool
-    const glow = 0.14 + ripOp * 0.22 + spotOp * 0.50 + gOp * 0.24 + exp * 0.20;
-    floorGlowMat.opacity = clamp(glow, 0.08, 0.82);
-    floorGlow.position.set(sx * 0.4, 0.008, 0);
-    floorGlow.scale.setScalar(lerp(0.85, 1.45, spotOp));
+    // --------------------------------------------------------------
+    // 5. "KNITWEAR" PULL-BACK REVEAL — ENTIRE WORLD = THE "." OF ANNDEAVOUR.
+    // --------------------------------------------------------------
+    const rev = easeInOut(seg(p, 0.77, 0.90));
+    revealRingMat.opacity = rev * 0.94;
+    revealFillMat.opacity = rev * 0.08;
+    wmMat.opacity = easeOut(seg(p, 0.80, 0.90));
+
+    // Gentle pool light follows hero ball during close acts, centers on dot at reveal
+    pool.position.set(lerp(heroBall.position.x * 0.55, 1.2, rev), 0.004, lerp(heroBall.position.z * 0.4, 0, rev));
+    pool.scale.setScalar(lerp(0.9, 1.85, rev));
+    poolMat.opacity = lerp(0.18, 0.42, rev);
+    magGlowLight.position.set(lerp(heroBall.position.x, 1.2, rev), lerp(1.6, 5.5, rev), lerp(heroBall.position.z + 0.5, 1.5, rev));
+    magGlowLight.intensity = lerp(14, 42, rev);
 
     renderer.render(scene, camera);
   }

@@ -329,7 +329,7 @@ import { initAnndeavour3D } from './scene3d.js';
         var absD = Math.abs(dist);
         var op = 1 - smooth((absD - 0.18) / 0.24);
         if (i === 0) op *= introIn;
-        if (i === n - 1) op *= (1 - smooth((p - 0.90) / 0.035));
+        if (i === n - 1) op *= (1 - smooth((p - 0.945) / 0.025));
         var ty = dist * -24;
         beat.style.opacity = op.toFixed(3);
         beat.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0)';
@@ -337,8 +337,8 @@ import { initAnndeavour3D } from './scene3d.js';
         if (railBtns[i]) railBtns[i].classList.toggle('is-active', i === activeIdx);
       });
 
-      // Circle iris transition into crisp white Services band
-      var irisT = clamp((p - 0.91) / 0.09, 0, 1);
+      // Circle iris transition delayed to 0.96 -> 1.00 so the anndeavour. pull-back reveal holds unobstructed!
+      var irisT = clamp((p - 0.96) / 0.04, 0, 1);
       iris.style.clipPath = 'circle(' + (easeInOutCubic(irisT) * 145).toFixed(2) + '% at 50% 50%)';
     };
 
